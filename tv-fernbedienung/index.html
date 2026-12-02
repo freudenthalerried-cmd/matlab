@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111">
+<title>TV-Fernbedienung</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee;display:flex;justify-content:center}
+.app{width:100%;max-width:420px;padding:16px}
+h1{font-size:20px;margin:4px 0 12px;text-align:center}
+.card{background:#1c1c1e;border-radius:16px;padding:12px;margin-bottom:12px}
+label{font-size:13px;color:#aaa;display:block;margin:6px 0 4px}
+select,input{width:100%;padding:10px;border-radius:10px;border:1px solid #333;background:#000;color:#eee;font-size:16px}
+.row{display:flex;gap:8px;align-items:center}
+.status{font-size:13px;margin-top:8px;color:#aaa;min-height:18px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#666;margin-right:6px}
+.dot.on{background:#30d158}.dot.err{background:#ff453a}
+button{border:0;border-radius:14px;background:#2c2c2e;color:#fff;font-size:18px;padding:16px 0;cursor:pointer;width:100%;user-select:none}
+button:active{background:#48484a;transform:scale(.97)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.big{font-size:26px;padding:22px 0}
+.netflix{background:#e50914;font-weight:700;letter-spacing:1px}
+.netflix:active{background:#b20710}
+.power{background:#3a1d1d;color:#ff6961}
+.conn{background:#0a84ff;padding:10px 0;font-size:16px}
+.dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:0 auto}
+.ok{background:#0a84ff;border-radius:50%;aspect-ratio:1}
+.e{visibility:hidden}
+.vol{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+#tv{background:#000;border:6px solid #333;border-radius:10px;aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+#tv .bar{position:absolute;left:10%;right:10%;bottom:12%;height:10px;background:#333;border-radius:5px;opacity:0;transition:opacity .3s}
+#tv .bar i{display:block;height:100%;background:#fff;border-radius:5px;width:20%}
+#tv .bar.show{opacity:1}
+#tv .lbl{position:absolute;right:10%;bottom:18%;font-size:14px;opacity:0;transition:opacity .3s}
+#tv .lbl.show{opacity:1}
+.hint{font-size:12px;color:#888;line-height:1.4}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>📺 TV-Fernbedienung</h1>
+
+<div class="card">
+  <label>TV-Marke</label>
+  <select id="type">
+    <option value="demo">Demo (Test ohne Fernseher)</option>
+    <option value="samsung">Samsung (Tizen, ab 2016)</option>
+    <option value="lg">LG (webOS)</option>
+    <option value="roku">Roku / TCL / Hisense Roku-TV</option>
+  </select>
+  <div id="ipWrap" class="hidden">
+    <label>IP-Adresse des Fernsehers (TV-Menü → Netzwerk)</label>
+    <div class="row">
+      <input id="ip" placeholder="z.B. 192.168.1.50" inputmode="decimal">
+      <button class="conn" id="connect" style="width:110px">Verbinden</button>
+    </div>
+  </div>
+  <div class="status"><span class="dot" id="dot"></span><span id="status">Demo-Modus aktiv</span></div>
+</div>
+
+<div class="card" id="demoCard">
+  <div id="tv"><span id="tvText">AUS</span><div class="bar" id="bar"><i id="barFill"></i></div><div class="lbl" id="lbl"></div></div>
+</div>
+
+<div class="card">
+  <div class="grid3" style="margin-bottom:10px">
+    <button class="power" data-k="power">⏻</button>
+    <button data-k="home">⌂</button>
+    <button data-k="back">↩</button>
+  </div>
+  <button class="netflix big" data-k="netflix">NETFLIX</button>
+</div>
+
+<div class="card">
+  <div class="vol">
+    <button class="big" data-k="voldown">🔉 −</button>
+    <button class="big" data-k="mute">🔇</button>
+    <button class="big" data-k="volup">🔊 +</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="dpad">
+    <span class="e"></span><button data-k="up">▲</button><span class="e"></span>
+    <button data-k="left">◀</button><button class="ok" data-k="ok">OK</button><button data-k="right">▶</button>
+    <span class="e"></span><button data-k="down">▼</button><span class="e"></span>
+  </div>
+  <div class="grid3" style="margin-top:12px">
+    <button data-k="rew">⏪</button><button data-k="play">⏯</button><button data-k="ff">⏩</button>
+  </div>
+</div>
+
+<div class="card hint" id="hint">
+  <b>Tastatur:</b> ↑↓←→ Enter, +/− Lautstärke, M Stumm, N Netflix, Backspace Zurück.
+</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const S = JSON.parse(localStorage.getItem('tvremote') || '{}');
+const save = () => localStorage.setItem('tvremote', JSON.stringify(S));
+let ws = null, ptr = null, msgId = 0;
+
+function status(t, cls){ $('status').textContent = t; $('dot').className = 'dot ' + (cls||''); }
+
+/* ---------- Demo ---------- */
+const demo = { on:false, vol:20, mute:false, app:'Startseite', t:null };
+function demoShow(){
+  $('tvText').textContent = demo.on ? demo.app : 'AUS';
+  $('tvText').style.color = demo.app === 'NETFLIX' ? '#e50914' : '#fff';
+  $('tv').style.background = demo.on ? '#0b1a2e' : '#000';
+}
+function demoVol(){
+  $('barFill').style.width = (demo.mute ? 0 : demo.vol) + '%';
+  $('lbl').textContent = demo.mute ? 'Stumm' : 'Lautstärke ' + demo.vol;
+  $('bar').classList.add('show'); $('lbl').classList.add('show');
+  clearTimeout(demo.t); demo.t = setTimeout(()=>{ $('bar').classList.remove('show'); $('lbl').classList.remove('show'); }, 1500);
+}
+function demoKey(k){
+  if (k === 'power'){ demo.on = !demo.on; demo.app = 'Startseite'; return demoShow(); }
+  if (!demo.on) return status('Demo: TV ist aus – zuerst ⏻ drücken');
+  switch(k){
+    case 'volup': demo.mute=false; demo.vol=Math.min(100,demo.vol+2); demoVol(); break;
+    case 'voldown': demo.mute=false; demo.vol=Math.max(0,demo.vol-2); demoVol(); break;
+    case 'mute': demo.mute=!demo.mute; demoVol(); break;
+    case 'netflix': demo.app='NETFLIX'; demoShow(); break;
+    case 'home': demo.app='Startseite'; demoShow(); break;
+    default: status('Demo: Taste „' + k + '“ gesendet', 'on');
+  }
+}
+
+/* ---------- Samsung (Tizen WebSocket) ---------- */
+const SAM = {power:'KEY_POWER',home:'KEY_HOME',back:'KEY_RETURN',volup:'KEY_VOLUP',voldown:'KEY_VOLDOWN',mute:'KEY_MUTE',
+  up:'KEY_UP',down:'KEY_DOWN',left:'KEY_LEFT',right:'KEY_RIGHT',ok:'KEY_ENTER',play:'KEY_PLAY',rew:'KEY_REWIND',ff:'KEY_FF'};
+function samsungConnect(ip){
+  const secure = location.protocol === 'https:' || S.samSecure;
+  const name = btoa('Fernbedienung');
+  const url = secure
+    ? `wss://${ip}:8002/api/v2/channels/samsung.remote.control?name=${name}` + (S.samToken ? `&token=${S.samToken}` : '')
+    : `ws://${ip}:8001/api/v2/channels/samsung.remote.control?name=${name}`;
+  ws = new WebSocket(url);
+  status('Verbinde… Bitte am TV „Zulassen“ drücken');
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.event === 'ms.channel.connect'){ if (m.data && m.data.token){ S.samToken = m.data.token; save(); } status('Verbunden mit Samsung', 'on'); }
+    if (m.event === 'ms.channel.unauthorized') status('Abgelehnt – am TV zulassen', 'err');
+  };
+  ws.onerror = () => {
+    if (!secure){ S.samSecure = true; save(); status('Port 8001 zu – versuche sicheren Port 8002…', 'err'); setTimeout(()=>samsungConnect(ip), 500); }
+    else status(`Fehler. Einmal https://${ip}:8002 im Browser öffnen und Zertifikat akzeptieren, dann erneut verbinden.`, 'err');
+  };
+  ws.onclose = () => { if ($('dot').className.includes('on')) status('Verbindung getrennt', 'err'); };
+}
+function samsungKey(k){
+  if (k === 'netflix'){
+    ['3201907018807','11101200001'].forEach(id => ws.send(JSON.stringify({method:'ms.channel.emit',
+      params:{event:'ed.apps.launch',to:'host',data:{appId:id,action_type:'DEEP_LINK'}}})));
+    return;
+  }
+  ws.send(JSON.stringify({method:'ms.remote.control',params:{Cmd:'Click',DataOfCmd:SAM[k],Option:'false',TypeOfRemote:'SendRemoteKey'}}));
+}
+
+/* ---------- LG webOS ---------- */
+const LG_URI = {volup:'ssap://audio/volumeUp',voldown:'ssap://audio/volumeDown',power:'ssap://system/turnOff',
+  play:'ssap://media.controls/play',rew:'ssap://media.controls/rewind',ff:'ssap://media.controls/fastForward'};
+const LG_BTN = {home:'HOME',back:'BACK',up:'UP',down:'DOWN',left:'LEFT',right:'RIGHT',ok:'ENTER'};
+let lgMuted = false;
+function lgReq(uri, payload){ ws.send(JSON.stringify({type:'request', id:'r'+(++msgId), uri, payload})); }
+function lgConnect(ip){
+  const secure = location.protocol === 'https:' || S.lgSecure;
+  ws = new WebSocket(secure ? `wss://${ip}:3001` : `ws://${ip}:3000`);
+  status('Verbinde… Bitte am TV „Akzeptieren“ drücken');
+  ws.onopen = () => ws.send(JSON.stringify({type:'register', id:'reg0', payload:{
+    forcePairing:false, pairingType:'PROMPT', 'client-key':S.lgKey,
+    manifest:{manifestVersion:1, appVersion:'1.0', permissions:['LAUNCH','CONTROL_AUDIO','CONTROL_DISPLAY','CONTROL_INPUT_MEDIA_PLAYBACK',
+      'CONTROL_POWER','READ_INSTALLED_APPS','CONTROL_INPUT_JOYSTICK','CONTROL_MOUSE_AND_KEYBOARD','READ_RUNNING_APPS','CONTROL_INPUT_TEXT']}}}));
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.type === 'registered'){
+      S.lgKey = m.payload['client-key']; save(); status('Verbunden mit LG', 'on');
+      ws.send(JSON.stringify({type:'request', id:'ptr', uri:'ssap://com.webos.service.networkinput/getPointerInputSocket'}));
+    }
+    if (m.id === 'ptr' && m.payload && m.payload.socketPath){ ptr = new WebSocket(m.payload.socketPath); }
+    if (m.type === 'error') status('LG-Fehler: ' + m.error, 'err');
+  };
+  ws.onerror = () => {
+    if (!secure){ S.lgSecure = true; save(); setTimeout(()=>lgConnect(ip), 500); }
+    else status(`Fehler. Einmal https://${ip}:3001 öffnen, Zertifikat akzeptieren, erneut verbinden.`, 'err');
+  };
+}
+function lgKey(k){
+  if (k === 'netflix') return lgReq('ssap://system.launcher/launch', {id:'netflix'});
+  if (k === 'mute'){ lgMuted = !lgMuted; return lgReq('ssap://audio/setMute', {mute:lgMuted}); }
+  if (LG_URI[k]) return lgReq(LG_URI[k]);
+  if (LG_BTN[k]){
+    if (ptr && ptr.readyState === 1) ptr.send(`type:button\nname:${LG_BTN[k]}\n\n`);
+    else status('Navigation noch nicht bereit', 'err');
+  }
+}
+
+/* ---------- Roku (ECP HTTP) ---------- */
+const ROKU = {power:'Power',home:'Home',back:'Back',volup:'VolumeUp',voldown:'VolumeDown',mute:'VolumeMute',
+  up:'Up',down:'Down',left:'Left',right:'Right',ok:'Select',play:'Play',rew:'Rev',ff:'Fwd'};
+function rokuKey(k){
+  const path = k === 'netflix' ? 'launch/12' : 'keypress/' + ROKU[k];
+  fetch(`http://${S.ip}:8060/${path}`, {method:'POST', mode:'no-cors'})
+    .then(()=>status('Gesendet: ' + k, 'on'))
+    .catch(()=>status('Nicht erreichbar. Roku: Einstellungen → System → Erweitert → „Steuerung durch mobile Apps“ aktivieren.', 'err'));
+}
+
+/* ---------- Steuerung ---------- */
+function send(k){
+  if (navigator.vibrate) navigator.vibrate(15);
+  const t = S.type || 'demo';
+  if (t === 'demo') return demoKey(k);
+  if (t === 'roku') return rokuKey(k);
+  if (!ws || ws.readyState !== 1) return status('Nicht verbunden – „Verbinden“ drücken', 'err');
+  try { t === 'samsung' ? samsungKey(k) : lgKey(k); } catch(e){ status('Fehler: ' + e.message, 'err'); }
+}
+function connect(){
+  S.ip = $('ip').value.trim(); save();
+  if (!S.ip) return status('Bitte IP-Adresse eingeben', 'err');
+  if (ws) { try{ws.close()}catch(e){} ws = null; }
+  if (S.type === 'samsung') samsungConnect(S.ip);
+  else if (S.type === 'lg') lgConnect(S.ip);
+  else if (S.type === 'roku'){
+    if (location.protocol === 'https:') return status('Roku geht nur, wenn die App lokal geöffnet wird (nicht über https).', 'err');
+    status('Roku bereit (Befehle werden direkt gesendet)', 'on');
+  }
+}
+function setType(t){
+  S.type = t; save();
+  $('ipWrap').classList.toggle('hidden', t === 'demo');
+  $('demoCard').classList.toggle('hidden', t !== 'demo');
+  if (t === 'demo'){ status('Demo-Modus aktiv'); demoShow(); }
+  else status('IP eingeben und verbinden');
+}
+
+document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => send(b.dataset.k)));
+$('type').addEventListener('change', e => setType(e.target.value));
+$('connect').addEventListener('click', connect);
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const map = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'ok',Backspace:'back',
+    '+':'volup','-':'voldown',m:'mute',n:'netflix',' ':'play',h:'home',p:'power'};
+  if (map[e.key]){ e.preventDefault(); send(map[e.key]); }
+});
+
+$('type').value = S.type || 'demo';
+$('ip').value = S.ip || '';
+setType($('type').value);
+if (S.type && S.type !== 'demo' && S.ip) connect();
+</script>
+</body>
+</html>
