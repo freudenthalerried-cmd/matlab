@@ -1,7 +1,7 @@
 # Bau-Vorlagen Shop – startklar
 
 **Budget-Klasse:** Spielgeld (< 100 €)
-**Status:** Die 5 Produkte sind fertig und getestet (Formeln mit Beispieldaten geprüft).
+**Status:** Die 8 Produkte sind fertig und getestet (Formeln mit Beispieldaten geprüft).
 
 ## Produkte
 | Datei | Inhalt | Preis |
@@ -11,7 +11,10 @@
 | Maengelliste_Abnahmeprotokoll.xlsx | Status- und Prioritäts-Dropdown, überfällige Mängel rot, Übersicht mit Erledigungsquote | 9,90 € |
 | Preisspiegel_Angebotsvergleich.xlsx | 3 Bieter, 50 Positionen, Gesamtpreise automatisch, günstigster je Position grün, Nachlass, USt., Rang | 9,90 € |
 | Bauzeitenplan_Gantt.xlsx | Gantt mit 52 Kalenderwochen, Ende nach Arbeitstagen ohne AT-Feiertage 2026–2028, Status-Farben, Heute-Markierung | 9,90 € |
-| **Bundle (alle 5)** | | **29,90 €** |
+| Aufmassblatt.xlsx | Mengenermittlung mit Anzahl × Länge × Breite × Höhe, Abzüge, Summen je Position | 7,90 € |
+| Baustellenbegehung_SiGe.xlsx | 24 Prüfpunkte Sicherheit und Gesundheitsschutz, Mängel mit Zuständigkeit und Frist, Zähler | 7,90 € |
+| Kostenverfolgung.xlsx | Budget, Auftrag, Nachträge, Prognose, Abweichung je Gewerk, Rechnungsjournal | 9,90 € |
+| **Bundle (alle 8)** | | **39,90 €** |
 
 Die Vorlagen funktionieren in Excel und LibreOffice. In Google Sheets gehen sie per Import.
 
@@ -21,7 +24,7 @@ Kosten: 0,20 $ pro Angebot, 6,5 % Transaktionsgebühr, ca. 4 % + 0,30 € Zahlun
 
 ## Was du einmalig machst (ca. 30–45 Minuten)
 1. Etsy-Verkäuferkonto anlegen (Ausweis, IBAN, Handynummer).
-2. 6 Angebote anlegen: Typ „Digital“, Datei hochladen, Texte unten hineinkopieren.
+2. 9 Angebote anlegen: Typ „Digital“, Datei hochladen, Texte unten hineinkopieren.
 3. Produktbilder: Screenshots der Vorlagen. Ich kann auf Wunsch Mockups in Canva bauen.
 
 ## Angebotstexte (Kopiervorlage)
@@ -30,6 +33,9 @@ Kosten: 0,20 $ pro Angebot, 6,5 % Transaktionsgebühr, ca. 4 % + 0,30 € Zahlun
 **Titel Mängelliste:** Mängelliste & Abnahmeprotokoll Excel – Mängelmanagement Bau mit Status, Fristen & Übersicht
 **Titel Preisspiegel:** Preisspiegel Excel Vorlage – Angebotsvergleich Bau für 3 Bieter mit automatischer Auswertung, Nachlass & USt
 **Titel Bauzeitenplan:** Bauzeitenplan Excel Vorlage – Gantt-Diagramm Bau mit Arbeitstagen, Feiertagen Österreich & Kalenderwochen
+**Titel Aufmaßblatt:** Aufmaßblatt Excel Vorlage – Mengenermittlung Bau mit Abzügen und Summen je Position
+**Titel Begehung:** Baustellenbegehung Checkliste Excel – Sicherheit & Gesundheitsschutz (BauKG) mit Mängelliste und Fristen
+**Titel Kostenverfolgung:** Baukosten Excel Vorlage – Kostenverfolgung Hausbau mit Budget, Nachträgen, Prognose & Rechnungsjournal
 **Titel Bundle:** Bau Vorlagen Paket – Bautagebuch, Regiebericht & Mängelliste Excel – Bauleiter & Handwerker Set
 
 **Beschreibung (Grundtext, je Produkt anpassen):**

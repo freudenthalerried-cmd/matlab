@@ -17,6 +17,9 @@ PRODUKTE = {
     "Maengelliste_Abnahmeprotokoll": ("Mängelliste & Abnahme", ["Status und Priorität", "Überfällige Mängel rot", "Erledigungsquote"], "9,90 €"),
     "Preisspiegel_Angebotsvergleich": ("Preisspiegel", ["3 Bieter, 50 Positionen", "Günstigster automatisch grün", "Nachlass, USt., Rang"], "9,90 €"),
     "Bauzeitenplan_Gantt": ("Bauzeitenplan (Gantt)", ["52 Kalenderwochen", "Arbeitstage ohne Feiertage AT", "Status-Farben, Heute-Markierung"], "9,90 €"),
+    "Aufmassblatt": ("Aufmaßblatt", ["Länge × Breite × Höhe × Anzahl", "Abzüge automatisch negativ", "Summen je Position"], "7,90 €"),
+    "Baustellenbegehung_SiGe": ("Baustellenbegehung SiGe", ["24 Prüfpunkte nach Themen", "Mängel rot, Zuständig, Frist", "Zähler offene Mängel"], "7,90 €"),
+    "Kostenverfolgung": ("Kostenverfolgung Bau", ["Budget, Auftrag, Nachträge", "Prognose und Abweichung in %", "Rechnungsjournal je Gewerk"], "9,90 €"),
 }
 
 
@@ -61,16 +64,16 @@ def bild(name, titel, punkte, preis, shot):
 def bundle(shots):
     im = Image.new("RGB", (W, H), GRUEN); d = ImageDraw.Draw(im)
     d.text((W // 2, 150), "Bau-Vorlagen Paket", font=ImageFont.truetype(F + "-Bold.ttf", 120), fill=WEISS, anchor="mm")
-    d.text((W // 2, 270), "5 Excel-Vorlagen für Bauleiter, Poliere und Bauherren", font=ImageFont.truetype(F + ".ttf", 56), fill=MINT, anchor="mm")
+    d.text((W // 2, 270), "8 Excel-Vorlagen für Bauleiter, Poliere und Bauherren", font=ImageFont.truetype(F + ".ttf", 56), fill=MINT, anchor="mm")
     n = len(shots)
     for i, s in enumerate(shots):
-        t = s.copy(); t.thumbnail((620, 720), Image.LANCZOS)
-        cx = 420 + i * (W - 840) // (n - 1); cy = 900 + (40 if i % 2 else -40)
+        t = s.copy(); t.thumbnail((520, 640), Image.LANCZOS)
+        cx = 340 + i * (W - 680) // (n - 1); cy = 900 + (40 if i % 2 else -40)
         fr = Image.new("RGB", (t.width + 12, t.height + 12), WEISS); fr.paste(t, (6, 6))
         fr = fr.rotate((-6, 4, -2, 5, -4)[i % 5], expand=True, fillcolor=GRUEN)
         im.paste(fr, (cx - fr.width // 2, cy - fr.height // 2))
     d.rounded_rectangle((W // 2 - 430, H - 240, W // 2 + 430, H - 110), radius=24, fill=MINT)
-    d.text((W // 2, H - 175), "29,90 € statt 47,50 €", font=ImageFont.truetype(F + "-Bold.ttf", 56), fill=GRUEN, anchor="mm")
+    d.text((W // 2, H - 175), "39,90 € statt 73,20 €", font=ImageFont.truetype(F + "-Bold.ttf", 56), fill=GRUEN, anchor="mm")
     im.save(os.path.join(OUT, "Bundle.jpg"), quality=90)
 
 

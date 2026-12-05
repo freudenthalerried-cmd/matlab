@@ -158,5 +158,152 @@ def bauzeitenplan():
     wb.save(f"{OUT}/Bauzeitenplan_Gantt.xlsx")
 
 
+def tabelle_kopf(ws, zeile, heads):
+    for c, h in enumerate(heads, 1):
+        x = ws.cell(zeile, c, h); x.fill = GRUEN; x.font = WEISS; x.border = RAHMEN
+        x.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+
+
+def aufmass():
+    wb = Workbook(); ws = wb.active; ws.title = "Aufmaß"
+    kopf(ws, "Aufmaßblatt / Mengenermittlung", 10)
+    heads = ["Pos.-Nr.", "Bezeichnung / Ort", "Einheit", "Anzahl", "Länge m", "Breite m", "Höhe m", "Art", "Menge", "Bemerkung"]
+    tabelle_kopf(ws, 6, heads)
+    first, last = 7, 106
+    dv_e = DataValidation(type="list", formula1='"m,m²,m³,Stk,kg,t,lfm,psch"', allow_blank=True)
+    dv_a = DataValidation(type="list", formula1='"Zurechnung,Abzug"', allow_blank=True)
+    ws.add_data_validation(dv_e); ws.add_data_validation(dv_a)
+    for r in range(first, last + 1):
+        dv_e.add(ws.cell(r, 3)); dv_a.add(ws.cell(r, 8))
+        ws.cell(r, 9, f'=IF(COUNT(D{r}:G{r})=0,"",IF(D{r}="",1,D{r})*IF(E{r}="",1,E{r})*IF(F{r}="",1,F{r})*IF(G{r}="",1,G{r})*IF(H{r}="Abzug",-1,1))')
+        ws.cell(r, 9).number_format = "#,##0.000"
+        for c in range(1, 11):
+            ws.cell(r, c).border = RAHMEN
+            if c in (1, 2, 3, 4, 5, 6, 7, 8, 10) and r % 2: ws.cell(r, c).fill = HELL
+    ws.conditional_formatting.add(f"A{first}:J{last}", FormulaRule(formula=[f'$H{first}="Abzug"'], font=Font(color="A8321E")))
+    bsp = [(1, "Wand Achse A, EG", "m²", 1, 9.5, None, 2.75, "Zurechnung"), (1, "Fenster F1", "m²", 3, 1.2, None, 1.4, "Abzug"),
+           (2, "Bodenplatte", "m³", 1, 11.0, 9.5, 0.25, "Zurechnung")]
+    for i, row in enumerate(bsp):
+        for c, v in enumerate(row, 1):
+            if v is not None: ws.cell(first + i, c, v)
+    for col, w in zip("ABCDEFGHIJ", (8, 34, 8, 8, 9, 9, 9, 12, 12, 24)):
+        ws.column_dimensions[col].width = w
+    ws.freeze_panes = "A7"; ws.print_title_rows = "6:6"
+    ws.page_setup.orientation = "landscape"; ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
+    su = wb.create_sheet("Summen je Position")
+    su["A1"] = "Summen je Position (automatisch aus dem Aufmaß)"; su["A1"].font = Font(size=14, bold=True, color="1F5F3F")
+    tabelle_kopf(su, 3, ["Pos.-Nr.", "Bezeichnung (erste Zeile)", "Einheit", "Menge gesamt"])
+    for i in range(1, 51):
+        r = 3 + i
+        su.cell(r, 1, i)
+        su.cell(r, 2, f'=IF(COUNTIF(Aufmaß!$A${first}:$A${last},A{r})=0,"",INDEX(Aufmaß!$B${first}:$B${last},MATCH(A{r},Aufmaß!$A${first}:$A${last},0)))')
+        su.cell(r, 3, f'=IF(B{r}="","",INDEX(Aufmaß!$C${first}:$C${last},MATCH(A{r},Aufmaß!$A${first}:$A${last},0)))')
+        su.cell(r, 4, f'=IF(B{r}="","",SUMIF(Aufmaß!$A${first}:$A${last},A{r},Aufmaß!$I${first}:$I${last}))')
+        su.cell(r, 4).number_format = "#,##0.000"
+        for c in range(1, 5): su.cell(r, c).border = RAHMEN
+    for col, w in zip("ABCD", (9, 40, 9, 15)): su.column_dimensions[col].width = w
+    wb.save(f"{OUT}/Aufmassblatt.xlsx")
+
+
+BEGEHUNG = [
+    ("Unterlagen", ["SiGe-Plan auf der Baustelle verfügbar und aktuell", "Vorankündigung sichtbar ausgehängt", "Baustellenordnung bekannt, Unterweisungen dokumentiert", "Erste-Hilfe-Kasten, Ersthelfer, Notrufnummern ausgehängt"]),
+    ("Absturz", ["Absturzsicherungen an Decken- und Dachrändern", "Öffnungen in Decken tragfähig abgedeckt", "Gerüste freigegeben und gekennzeichnet", "Leitern standsicher, nur für kurze Arbeiten"]),
+    ("Erdarbeiten", ["Baugruben und Gräben gesichert, Böschungswinkel eingehalten", "Absturzsicherung an Baugrubenrändern", "Leitungen erhoben und gekennzeichnet"]),
+    ("Elektro und Maschinen", ["Baustromverteiler mit FI, Leitungen unbeschädigt", "Kran und Hebezeuge geprüft, Anschlagmittel in Ordnung", "Maschinen mit Schutzeinrichtungen"]),
+    ("Ordnung und Wege", ["Verkehrswege frei und tragfähig", "Lagerflächen geordnet, Material standsicher", "Beleuchtung ausreichend", "Abfälle getrennt und entsorgt"]),
+    ("Persönliche Schutzausrüstung", ["Helm, Sicherheitsschuhe, Warnkleidung getragen", "Gehör-, Augen-, Atemschutz bei Bedarf", "PSA gegen Absturz vorhanden und geprüft"]),
+    ("Gefahrstoffe und Brandschutz", ["Gefahrstoffe gekennzeichnet, Sicherheitsdatenblätter vorhanden", "Feuerlöscher vorhanden, Heißarbeiten freigegeben"]),
+    ("Sanitär", ["Toiletten, Waschgelegenheit und Aufenthaltsraum vorhanden"]),
+]
+
+
+def begehung():
+    wb = Workbook(); ws = wb.active; ws.title = "Begehung"
+    kopf(ws, "Baustellenbegehung – Sicherheit und Gesundheitsschutz", 6)
+    ws["A5"] = "Teilnehmer:"; ws["A5"].font = Font(bold=True)
+    ws.merge_cells("B5:F5"); ws["B5"].fill = GELB
+    tabelle_kopf(ws, 7, ["Nr.", "Prüfpunkt", "Ergebnis", "Mangel / Bemerkung", "Zuständig (Firma)", "Frist"])
+    dv = DataValidation(type="list", formula1='"in Ordnung,Mangel,entfällt"', allow_blank=True); ws.add_data_validation(dv)
+    r = 8; n = 1
+    for gruppe, punkte in BEGEHUNG:
+        ws.cell(r, 1, gruppe).font = Font(bold=True, color="1F5F3F")
+        ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=6); ws.cell(r, 1).fill = HELL; r += 1
+        for p in punkte:
+            ws.cell(r, 1, n); ws.cell(r, 2, p); dv.add(ws.cell(r, 3)); ws.cell(r, 6).number_format = "DD.MM.YYYY"
+            for c in range(1, 7):
+                ws.cell(r, c).border = RAHMEN; ws.cell(r, c).alignment = Alignment(wrap_text=True, vertical="top")
+            r += 1; n += 1
+    last = r - 1
+    ws.conditional_formatting.add(f"A8:F{last}", FormulaRule(formula=['$C8="Mangel"'], fill=PatternFill("solid", fgColor="F8D7CF")))
+    ws.conditional_formatting.add(f"A8:F{last}", FormulaRule(formula=['$C8="in Ordnung"'], fill=BEST))
+    r += 1
+    for lab, f in (("Mängel offen:", f'=COUNTIF(C8:C{last},"Mangel")'), ("In Ordnung:", f'=COUNTIF(C8:C{last},"in Ordnung")'),
+                   ("Noch nicht geprüft:", f'={n - 1}-COUNTA(C8:C{last})')):
+        ws.cell(r, 2, lab).font = Font(bold=True); ws.cell(r, 3, f).font = Font(bold=True); r += 1
+    r += 1
+    ws.cell(r, 1, "Nächste Begehung am:").font = Font(bold=True); ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=2)
+    ws.cell(r, 3).fill = GELB; ws.cell(r, 3).number_format = "DD.MM.YYYY"; r += 3
+    ws.cell(r, 2, "_______________________________\nBaustellenkoordinator").alignment = Alignment(wrap_text=True)
+    ws.cell(r, 4, "_______________________________\nBauleitung / Polier").alignment = Alignment(wrap_text=True)
+    ws.row_dimensions[r].height = 34
+    for col, w in zip("ABCDEF", (6, 46, 13, 34, 20, 12)): ws.column_dimensions[col].width = w
+    ws.print_title_rows = "7:7"; ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
+    wb.save(f"{OUT}/Baustellenbegehung_SiGe.xlsx")
+
+
+GEWERKE = ["Baumeister, Rohbau", "Erdarbeiten", "Zimmerer", "Dachdecker, Spengler", "Fenster, Türen", "Elektro", "Heizung, Lüftung, Sanitär",
+           "Innenputz", "Estrich", "Fassade, Dämmung", "Fliesen", "Maler", "Bodenleger", "Tischler", "Außenanlagen", "Planung, Behörde, Nebenkosten"]
+
+
+def kosten():
+    wb = Workbook(); ws = wb.active; ws.title = "Kostenübersicht"
+    re = wb.create_sheet("Rechnungen")
+    kopf(ws, "Kostenverfolgung Bauvorhaben", 9)
+    tabelle_kopf(ws, 6, ["Gewerk", "Budget (Schätzung)", "Auftrag netto", "Nachträge", "Prognose", "Bezahlt bisher", "Noch offen", "Abweichung zum Budget", "Abw. %"])
+    first = 7; last = first + len(GEWERKE) - 1
+    for i, g in enumerate(GEWERKE):
+        r = first + i
+        ws.cell(r, 1, g)
+        ws.cell(r, 5, f'=IF(C{r}="",B{r},C{r}+D{r})')
+        ws.cell(r, 6, f'=SUMIF(Rechnungen!$B$5:$B$304,A{r},Rechnungen!$F$5:$F$304)')
+        ws.cell(r, 7, f"=E{r}-F{r}")
+        ws.cell(r, 8, f'=IF(B{r}="","",E{r}-B{r})')
+        ws.cell(r, 9, f'=IF(OR(B{r}="",B{r}=0),"",H{r}/B{r})')
+        for c in range(1, 10):
+            ws.cell(r, c).border = RAHMEN
+            ws.cell(r, c).number_format = "0.0%" if c == 9 else EUR
+            if c in (2, 3, 4): ws.cell(r, c).fill = HELL
+    t = last + 1
+    ws.cell(t, 1, "Summe").font = Font(bold=True)
+    for c in range(2, 9):
+        col = L(c); ws.cell(t, c, f"=SUM({col}{first}:{col}{last})").font = Font(bold=True)
+        ws.cell(t, c).number_format = EUR; ws.cell(t, c).border = RAHMEN
+    ws.cell(t, 9, f'=IF(B{t}=0,"",H{t}/B{t})').number_format = "0.0%"
+    ws.conditional_formatting.add(f"H{first}:I{t}", FormulaRule(formula=[f'AND(ISNUMBER($H{first}),$H{first}>0)'], fill=PatternFill("solid", fgColor="F8D7CF")))
+    ws.conditional_formatting.add(f"H{first}:I{t}", FormulaRule(formula=[f'AND(ISNUMBER($H{first}),$H{first}<0)'], fill=BEST))
+    ws.cell(t + 2, 1, "Prognose = Auftrag + Nachträge; ohne Auftrag zählt das Budget. Bezahlt kommt aus dem Blatt „Rechnungen“. Alle Beträge netto.").font = Font(italic=True, color="5B6560")
+    for col, w in zip("ABCDEFGHI", (30, 15, 15, 13, 15, 15, 15, 16, 9)): ws.column_dimensions[col].width = w
+    ws.freeze_panes = "B7"; ws.page_setup.orientation = "landscape"; ws.sheet_properties.pageSetUpPr.fitToPage = True
+    re["A1"] = "Rechnungsjournal"; re["A1"].font = Font(size=14, bold=True, color="1F5F3F")
+    re["A2"] = "Gewerk aus der Liste wählen – dann zählt die Zahlung automatisch in der Kostenübersicht."; re["A2"].font = Font(italic=True, color="5B6560")
+    tabelle_kopf(re, 4, ["Datum", "Gewerk", "Firma", "Rechnungs-Nr.", "Betrag netto", "Bezahlt netto", "Bezahlt am", "Bemerkung"])
+    dv = DataValidation(type="list", formula1=f"=Kostenübersicht!$A${first}:$A${last}", allow_blank=True); re.add_data_validation(dv)
+    for r in range(5, 305):
+        dv.add(re.cell(r, 2)); re.cell(r, 1).number_format = re.cell(r, 7).number_format = "DD.MM.YYYY"
+        re.cell(r, 5).number_format = re.cell(r, 6).number_format = EUR
+        for c in range(1, 9): re.cell(r, c).border = RAHMEN
+    for col, w in zip("ABCDEFGH", (11, 28, 22, 14, 14, 14, 11, 24)): re.column_dimensions[col].width = w
+    re.freeze_panes = "A5"
+    # Beispiel
+    for g, b, a in (("Baumeister, Rohbau", 180000, 186500), ("Elektro", 28000, 26900), ("Fenster, Türen", 32000, None)):
+        r = first + GEWERKE.index(g); ws.cell(r, 2, b)
+        if a: ws.cell(r, 3, a)
+    ws.cell(first, 4, 4200)
+    re["A5"] = dt.date(2027, 4, 15); re["B5"] = "Baumeister, Rohbau"; re["C5"] = "Bau Muster GmbH"; re["D5"] = "AR-1"; re["E5"] = 60000; re["F5"] = 58200
+    wb.save(f"{OUT}/Kostenverfolgung.xlsx")
+
+
 if __name__ == "__main__":
-    preisspiegel(); bauzeitenplan(); print("ok")
+    preisspiegel(); bauzeitenplan(); aufmass(); begehung(); kosten(); print("ok")
