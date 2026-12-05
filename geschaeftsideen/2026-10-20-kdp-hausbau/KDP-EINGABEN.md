@@ -142,3 +142,17 @@ Claude (Anthropic)
 
 ## Noch offen vor dem Hochladen
 - **Wohnort fürs Impressum:** Das österreichische Mediengesetz verlangt den Wohnort des Medieninhabers. Schreib mir deinen Ort, dann erzeuge ich das PDF neu (1 Minute). Bis dahin steht im Impressum nur „Österreich“.
+
+## Geprüft am 05.12. (Claude)
+- Innenteil 230 Seiten A4, Umschlag 1246 × 860 pt = genau das KDP-Maß für 230 Seiten weißes Papier (Rücken 13,2 mm). Passt.
+
+## Nach der Freigabe (optional, je 5–10 min)
+**Autorenprofil (Author Central, https://author.amazon.com):** Buch zuordnen, dann diese Kurzbiografie einfügen:
+```
+Ing. Stefan Freudenthaler ist Baumeister und führt mit der Freudenthaler BAU GmbH ein Bauunternehmen in Oberösterreich. Aus vielen Jahren auf der Baustelle kennt er die typischen Fehler, Kostenfallen und Streitpunkte beim privaten Hausbau – und hat dieses Buch geschrieben, damit Bauherren sie vermeiden.
+```
+**A+-Inhalt (KDP → Marketing → A+ Inhalt):** 3 Module reichen:
+1. Bild mit Text: Umschlag + „Ratgeber, Planer und Bautagebuch in einem Band“
+2. Drei Bilder mit Text: „Kosten im Griff“ · „Baustelle dokumentieren“ · „Richtig abnehmen“
+3. Text: „Für wen?“ – Bauherren in Österreich, Schenkende zum Spatenstich
+**Erste Rezensionen:** Autorenexemplare an 3–5 Bekannte, die gerade bauen; um ehrliche Rezension bitten (keine Gegenleistung, sonst verstößt es gegen Amazon-Regeln).
