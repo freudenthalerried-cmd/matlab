@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const E = window.Engine, LV = window.LEVELS, $ = id => document.getElementById(id);
-  const FREE = 40, PRICE = '3,99 €';
+  const FREE = 60, PRICE = '3,99 €';
 
   // ---------- Texte ----------
   const TXT = {

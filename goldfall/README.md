@@ -30,7 +30,7 @@ hat eine fertige Zielgruppe und einen klaren Store-Slogan.
 
 ## 2. Monetarisierung (ehrlich)
 
-- **Gratis-Download**, Level 1–40 komplett frei und werbefrei.
+- **Gratis-Download**, Level 1–60 von aktuell 151 komplett frei und werbefrei.
 - **Goldfall Plus – 3,99 € einmalig (Non-Consumable):** alle weiteren Level-Pakete, unbegrenzte Tipps, Gold-Skins.
 - **Optional:** Rewarded Video „+2 Tipps“ nur auf Knopfdruck. Empfehlung für Version 1: **weglassen**
   (dann Datenschutz-Label „Keine Daten erfasst“, kein ATT-Popup, beste Bewertungen). Später testen.
