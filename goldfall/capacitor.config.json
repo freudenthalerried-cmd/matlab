@@ -1,0 +1,6 @@
+{
+  "appId": "com.goldfall.pinpuzzle",
+  "appName": "Goldfall",
+  "webDir": "www",
+  "ios": { "contentInset": "never" }
+}
