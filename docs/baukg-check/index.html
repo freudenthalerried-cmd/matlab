@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BauKG-Check – Brauche ich Koordinator, SiGe-Plan und Vorankündigung?</title>
+<meta name="description" content="Kostenloser Check nach dem Bauarbeitenkoordinationsgesetz (BauKG): In 1 Minute wissen, ob Sie Planungs- und Baustellenkoordinator, SiGe-Plan und Vorankündigung brauchen. Mit Ausfüllhilfe für die Vorankündigung.">
+<style>
+:root{--g:#1f5f3f;--g2:#e8f2ec;--r:#a8321e;--r2:#fbeae6;--y:#8a6100;--y2:#fdf3dc;--fg:#1b1f1d;--mu:#5b6560;--bd:#d9dfdb;--bg:#f7f8f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+header h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:.2em 0}
+header p{color:var(--mu);margin:0 0 8px}
+.badge{display:inline-block;background:var(--g2);color:var(--g);border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:600}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:20px;margin:18px 0}
+.q{margin:0 0 18px}
+.q>b{display:block;margin-bottom:6px}
+.q small{color:var(--mu);display:block;margin:-2px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:1px solid var(--bd);border-radius:8px;padding:8px 14px;cursor:pointer;background:#fff}
+.opts input{margin-right:6px}
+.opts label:has(input:checked){border-color:var(--g);background:var(--g2)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+input[type=number],input[type=text],input[type=date],input[type=email],textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 14px}
+.chk label{display:flex;gap:8px;align-items:flex-start;font-size:.95rem}
+button,.btn{font:inherit;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;background:var(--g);color:#fff;font-weight:600;text-decoration:none;display:inline-block}
+.btn.sec{background:#fff;color:var(--g);border:1px solid var(--g)}
+.res{display:grid;gap:10px}
+.item{border-radius:10px;padding:12px 14px;border:1px solid}
+.item.ja{background:var(--r2);border-color:#efc2b8}
+.item.nein{background:var(--g2);border-color:#bcd9c7}
+.item.hinweis{background:var(--y2);border-color:#f0dca8}
+.item b{display:block}
+.item span{font-size:.93rem}
+.cta{background:var(--g);color:#fff;border-radius:12px;padding:20px;margin-top:16px}
+.cta h3{margin:0 0 6px}
+.cta p{margin:0 0 12px;opacity:.95}
+.cta .btn{background:#fff;color:var(--g)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+footer{color:var(--mu);font-size:.85rem;margin-top:30px}
+.hidden{display:none}
+#druck{display:none}
+@media print{
+  body{background:#fff}
+  .wrap>*:not(#druck){display:none!important}
+  #druck{display:block!important;font-size:11pt}
+  #druck table{width:100%;border-collapse:collapse}
+  #druck td{border:1px solid #999;padding:6px 8px;vertical-align:top}
+  #druck td:first-child{width:38%;font-weight:600}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">Kostenlos · 1 Minute · Österreich</span>
+  <h1>BauKG-Check für Ihr Bauvorhaben</h1>
+  <p>Brauchen Sie einen Planungs- und Baustellenkoordinator, einen SiGe-Plan und eine Vorankündigung an das Arbeitsinspektorat? Das Bauarbeitenkoordinationsgesetz gilt auch für private Bauherren – und die Pflichten treffen Sie als Bauherrn.</p>
+</header>
+
+<form id="check" class="card" autocomplete="off">
+  <div class="q">
+    <b>1. Wie viele Firmen arbeiten auf der Baustelle?</b>
+    <small>Gleichzeitig oder nacheinander, z. B. Baumeister, Zimmerer, Dachdecker, Elektriker, Installateur.</small>
+    <div class="opts">
+      <label><input type="radio" name="firmen" value="1">Nur eine Firma</label>
+      <label><input type="radio" name="firmen" value="2" checked>Zwei oder mehr</label>
+      <label><input type="radio" name="firmen" value="0">Nur Eigenleistung, keine Firma</label>
+    </div>
+  </div>
+  <div class="row q">
+    <label><b>2. Bauzeit in Arbeitstagen</b><input type="number" name="tage" min="1" value="100" inputmode="numeric"></label>
+    <label><b>3. Höchstzahl Arbeiter gleichzeitig</b><input type="number" name="max" min="1" value="6" inputmode="numeric"></label>
+    <label><b>4. Personentage gesamt</b><small>leer = wird geschätzt</small><input type="number" name="pt" min="0" placeholder="z. B. 450" inputmode="numeric"></label>
+  </div>
+  <div class="q">
+    <b>5. Gibt es Arbeiten mit besonderen Gefahren?</b>
+    <small>Alles ankreuzen, was zutrifft (Liste nach § 7 Abs. 2 BauKG, vereinfacht).</small>
+    <div class="chk">
+      <label><input type="checkbox" name="g" value="Absturzgefahr über 7 m">Absturzgefahr aus mehr als 7 m Höhe</label>
+      <label><input type="checkbox" name="g" value="Verschüttung/Versinken">Gräben oder Baugruben mit Gefahr des Verschüttetwerdens oder Versinkens</label>
+      <label><input type="checkbox" name="g" value="gefährliche Arbeitsstoffe">Krebserzeugende oder biologische Arbeitsstoffe (z. B. Asbest, Schimmelsanierung)</label>
+      <label><input type="checkbox" name="g" value="Hochspannung">Arbeiten in der Nähe von Hochspannungsleitungen</label>
+      <label><input type="checkbox" name="g" value="Ertrinken">Ertrinkungsgefahr (Arbeiten am oder im Wasser)</label>
+      <label><input type="checkbox" name="g" value="Brunnen/Tunnel/unterirdisch">Brunnenbau, unterirdische Erdarbeiten, Tunnelbau</label>
+      <label><input type="checkbox" name="g" value="Sprengarbeiten">Arbeiten mit Sprengstoff</label>
+      <label><input type="checkbox" name="g" value="schwere Fertigteile">Montage oder Demontage schwerer Fertigteile (z. B. Kran, Hallenbau)</label>
+      <label><input type="checkbox" name="g" value="Druckluft/Tauchen/Strahlung">Druckluft-, Taucherarbeiten oder ionisierende Strahlung</label>
+    </div>
+  </div>
+  <button type="submit">Ergebnis anzeigen</button>
+</form>
+
+<section id="ergebnis" class="card hidden" aria-live="polite">
+  <h2 style="margin-top:0">Ihr Ergebnis</h2>
+  <div class="res" id="res"></div>
+  <div class="cta" id="cta">
+    <h3>SiGe-Plan in 48 Stunden – ab 390 € netto</h3>
+    <p>Wir übernehmen die Planungskoordination, erstellen SiGe-Plan, Baustellenordnung und Vorankündigung aus Ihren Plänen. Geprüft von einem Baumeister und BauKG-Koordinator aus Oberösterreich.</p>
+    <a class="btn" id="anfrage" href="#">Unverbindlich anfragen</a>
+  </div>
+  <details>
+    <summary>Ausfüllhilfe Vorankündigung (§ 6 BauKG) – zum Ausdrucken</summary>
+    <p style="color:var(--mu);font-size:.93rem">Die Vorankündigung geht spätestens 2 Wochen vor Baubeginn an das zuständige Arbeitsinspektorat und hängt sichtbar auf der Baustelle aus. Felder ausfüllen und „Drucken / PDF“ wählen.</p>
+    <div class="row" id="vk">
+      <label>Ort der Baustelle<input type="text" data-k="Ort der Baustelle"></label>
+      <label>Bauherr (Name, Anschrift)<input type="text" data-k="Bauherr (Name, Anschrift)"></label>
+      <label>Art des Bauwerks<input type="text" data-k="Art des Bauwerks" placeholder="z. B. Einfamilienhaus, Neubau"></label>
+      <label>Projektleiter (falls bestellt)<input type="text" data-k="Projektleiter (Name, Anschrift)"></label>
+      <label>Planungskoordinator<input type="text" data-k="Planungskoordinator (Name, Anschrift)"></label>
+      <label>Baustellenkoordinator<input type="text" data-k="Baustellenkoordinator (Name, Anschrift)"></label>
+      <label>Voraussichtlicher Baubeginn<input type="date" data-k="Voraussichtlicher Beginn der Arbeiten"></label>
+      <label>Voraussichtliche Dauer<input type="text" data-k="Voraussichtliche Dauer der Arbeiten" data-auto="dauer"></label>
+      <label>Höchstzahl Arbeitnehmer gleichzeitig<input type="text" data-k="Voraussichtliche Höchstzahl gleichzeitig Beschäftigter" data-auto="max"></label>
+      <label>Zahl der Arbeitgeber und Selbständigen<input type="text" data-k="Voraussichtliche Zahl der Arbeitgeber und Selbständigen"></label>
+      <label style="grid-column:1/-1">Bereits ausgewählte Unternehmen<textarea rows="2" data-k="Bereits ausgewählte Unternehmen"></textarea></label>
+    </div>
+    <p><button type="button" class="btn sec" id="drucken">Drucken / PDF</button></p>
+  </details>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0">Gut zu wissen</h2>
+  <details><summary>Gilt das BauKG auch für Häuslbauer?</summary><p>Ja. Sobald Arbeitnehmer von zwei oder mehr Firmen auf Ihrer Baustelle arbeiten, müssen Sie als Bauherr einen Planungs- und einen Baustellenkoordinator bestellen. Die Verantwortung bleibt bei Ihnen, auch wenn Sie die Aufgabe übertragen.</p></details>
+  <details><summary>Was passiert, wenn ich nichts mache?</summary><p>Das Arbeitsinspektorat kann Verwaltungsstrafen verhängen. Nach einem Unfall prüft man außerdem, ob die Koordination gefehlt hat – das kann auch zivilrechtlich teuer werden.</p></details>
+  <details><summary>Wann brauche ich die Unterlage für spätere Arbeiten?</summary><p>Wenn Koordinatoren zu bestellen sind, gehört dazu auch die Unterlage für spätere Arbeiten am Bauwerk (z. B. Dachwartung, Fensterreinigung). Sie wird bei der Übergabe dem Bauherrn ausgehändigt.</p></details>
+</section>
+
+<footer>
+  <p>Orientierungshilfe nach dem Bauarbeitenkoordinationsgesetz (BauKG), vereinfacht dargestellt. Keine Rechtsberatung; im Einzelfall entscheiden Gesetzestext und Arbeitsinspektorat. Stand: Dezember 2026.</p>
+  <p>Ein Service der Freudenthaler BAU GmbH · <a href="#" id="impressum">Impressum</a></p>
+</footer>
+
+<div id="druck"></div>
+</div>
+
+<script>
+const KONTAKT = 'stefan.freudenthaler@aon.at';
+const IMPRESSUM_URL = ''; // vor Veröffentlichung eintragen
+const f = document.getElementById('check');
+let letzte = null;
+
+function auswerten() {
+  const d = new FormData(f);
+  const firmen = Number(d.get('firmen'));
+  const tage = Math.max(0, Number(d.get('tage')) || 0);
+  const max = Math.max(0, Number(d.get('max')) || 0);
+  const ptIn = d.get('pt');
+  const pt = ptIn !== '' && ptIn != null ? Number(ptIn) : Math.round(tage * max * 0.5);
+  const gefahren = d.getAll('g');
+  const koord = firmen >= 2;
+  const vorank = (tage > 30 && max > 20) || pt > 500;
+  const sige = vorank || gefahren.length > 0;
+  return {firmen, tage, max, pt, ptGeschaetzt: !(ptIn !== '' && ptIn != null), gefahren, koord, vorank, sige};
+}
+
+function item(cls, titel, text) {
+  const e = document.createElement('div'); e.className = 'item ' + cls;
+  const b = document.createElement('b'); b.textContent = titel;
+  const s = document.createElement('span'); s.textContent = text;
+  e.append(b, s); return e;
+}
+
+function zeigen(r) {
+  const res = document.getElementById('res'); res.replaceChildren();
+  res.append(r.koord
+    ? item('ja', 'Planungs- und Baustellenkoordinator: ja, Pflicht', 'Es arbeiten Arbeitnehmer mehrerer Firmen auf der Baustelle (§ 3 BauKG). Der Planungskoordinator muss schon in der Planungsphase bestellt sein.')
+    : item('nein', 'Koordinatoren: voraussichtlich nein', r.firmen === 0 ? 'Ohne beauftragte Firmen gilt das BauKG in der Regel nicht. Achtung: Kommt später eine zweite Firma dazu, ändert sich das.' : 'Nur eine Firma. Kommt eine zweite dazu (z. B. Elektriker), werden Koordinatoren Pflicht.'));
+  res.append(r.vorank
+    ? item('ja', 'Vorankündigung ans Arbeitsinspektorat: ja', 'Spätestens 2 Wochen vor Baubeginn (§ 6 BauKG). Grund: ' + (r.pt > 500 ? 'mehr als 500 Personentage' + (r.ptGeschaetzt ? ' (geschätzt: ' + r.pt + ')' : '') : 'mehr als 30 Arbeitstage und mehr als 20 Arbeitnehmer gleichzeitig') + '.')
+    : item('nein', 'Vorankündigung: voraussichtlich nein', 'Unter den Schwellen (mehr als 30 Arbeitstage und mehr als 20 Arbeiter gleichzeitig, oder mehr als 500 Personentage). Personentage' + (r.ptGeschaetzt ? ' geschätzt' : '') + ': ' + r.pt + '.'));
+  res.append(r.sige
+    ? item('ja', 'SiGe-Plan: ja, vor Baubeginn', r.vorank && r.gefahren.length ? 'Vorankündigung nötig und besondere Gefahren: ' + r.gefahren.join(', ') + ' (§ 7 BauKG).' : r.vorank ? 'Weil eine Vorankündigung nötig ist (§ 7 BauKG).' : 'Wegen besonderer Gefahren: ' + r.gefahren.join(', ') + ' (§ 7 BauKG).')
+    : item('nein', 'SiGe-Plan: voraussichtlich nein', 'Keine Vorankündigung und keine besonders gefährlichen Arbeiten angegeben.'));
+  if (r.koord) res.append(item('hinweis', 'Unterlage für spätere Arbeiten', 'Gehört bei Koordination dazu und wird bei der Übergabe ausgehändigt (§ 8 BauKG).'));
+  document.getElementById('cta').classList.toggle('hidden', !(r.koord || r.sige || r.vorank));
+  document.querySelectorAll('#vk [data-auto="dauer"]').forEach((i) => { if (!i.value) i.value = r.tage + ' Arbeitstage'; });
+  document.querySelectorAll('#vk [data-auto="max"]').forEach((i) => { if (!i.value) i.value = String(r.max); });
+  const z = (b) => b ? 'ja' : 'nein';
+  const body = 'Guten Tag,\n\nich interessiere mich für einen SiGe-Plan bzw. die BauKG-Koordination.\n\nErgebnis BauKG-Check:\n- Firmen: ' + (r.firmen >= 2 ? 'zwei oder mehr' : r.firmen) + '\n- Bauzeit: ' + r.tage + ' Arbeitstage, max. ' + r.max + ' Arbeiter gleichzeitig, ca. ' + r.pt + ' Personentage\n- Besondere Gefahren: ' + (r.gefahren.join(', ') || 'keine') + '\n- Koordinatoren: ' + z(r.koord) + ', Vorankündigung: ' + z(r.vorank) + ', SiGe-Plan: ' + z(r.sige) + '\n\nBaustelle (Ort): \nGeplanter Baubeginn: \nTelefon für Rückruf: \n\nMit freundlichen Grüßen\n';
+  document.getElementById('anfrage').href = 'mailto:' + KONTAKT + '?subject=' + encodeURIComponent('Anfrage SiGe-Plan / BauKG-Koordination') + '&body=' + encodeURIComponent(body);
+  const sec = document.getElementById('ergebnis'); sec.classList.remove('hidden');
+  sec.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+f.addEventListener('submit', (e) => { e.preventDefault(); letzte = auswerten(); zeigen(letzte); });
+
+document.getElementById('drucken').addEventListener('click', () => {
+  const box = document.getElementById('druck'); box.replaceChildren();
+  const h = document.createElement('h2'); h.textContent = 'Vorankündigung gemäß § 6 BauKG';
+  const p = document.createElement('p'); p.textContent = 'An das Arbeitsinspektorat ______________________   Datum: ' + new Date().toLocaleDateString('de-AT');
+  const t = document.createElement('table');
+  document.querySelectorAll('#vk [data-k]').forEach((i) => {
+    const tr = t.insertRow(); tr.insertCell().textContent = i.dataset.k;
+    let v = i.value; if (i.type === 'date' && v) v = new Date(v + 'T12:00:00').toLocaleDateString('de-AT');
+    tr.insertCell().textContent = v || ' ';
+  });
+  const u = document.createElement('p'); u.style.marginTop = '40px'; u.textContent = '______________________________\nUnterschrift Bauherr / Projektleiter';
+  u.style.whiteSpace = 'pre-line';
+  box.append(h, p, t, u);
+  window.print();
+});
+
+const imp = document.getElementById('impressum');
+if (IMPRESSUM_URL) imp.href = IMPRESSUM_URL; else imp.addEventListener('click', (e) => { e.preventDefault(); alert('Impressum folgt.'); });
+</script>
+</body>
+</html>
