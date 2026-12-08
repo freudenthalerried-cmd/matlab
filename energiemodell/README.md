@@ -10,6 +10,8 @@
 > **Teil 2:** [Pufferräume, Standort, Wind, Erdreich, Dach und echtes Klima (GeoSphere-Messdaten 1936–2025)](PUFFER_STANDORT.md)
 >
 > **Teil 3:** [Verbrauchsausweis vs. echter Verbrauch, Wärmepumpe in 33 echten Wintern](VERBRAUCH_WAERMEPUMPE.md)
+>
+> **Zusammenstellung:** [Was gegen die gängigen Normen und Berechnungen in Österreich spricht](NORMKRITIK_OESTERREICH.md)
 
 ---
 
