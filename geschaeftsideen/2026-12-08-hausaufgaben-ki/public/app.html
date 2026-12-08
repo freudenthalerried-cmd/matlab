@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernblick – Aufgabe lösen</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
+<script defer src="/vendor/katex/auto-render.min.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">Lern<span>blick</span></a>
+  <nav id="nav" hidden><span class="quota" id="quota"></span> <a href="#" id="upgradeLink">Upgrade</a> <a href="#" id="logout">Abmelden</a></nav>
+</header>
+
+<div id="demoBanner" class="wrap" hidden><div class="hinweis">Demo-Modus: Es wird eine Beispiel-Lösung angezeigt und Käufe werden ohne Zahlung freigeschaltet.</div></div>
+
+<!-- Anmeldung -->
+<div id="authBox" class="auth card" hidden>
+  <div class="toggle" style="width:max-content;margin-bottom:12px"><button id="tabReg" class="on">Registrieren</button><button id="tabLogin">Anmelden</button></div>
+  <form id="authForm">
+    <input type="email" name="email" placeholder="E-Mail" required autocomplete="email">
+    <input type="password" name="passwort" placeholder="Passwort (min. 8 Zeichen)" required minlength="8" autocomplete="current-password">
+    <div id="regExtra">
+      <p class="quota" style="margin:8px 0 4px">Alter:</p>
+      <label><input type="radio" name="einwilligung" value="ab14"> Ich bin mindestens 14 Jahre alt.</label><br>
+      <label><input type="radio" name="einwilligung" value="eltern"> Ich bin unter 14 und meine Eltern sind einverstanden.</label>
+      <p class="quota">Mit der Registrierung akzeptierst du <a href="/rechtliches/agb.html">AGB</a> und <a href="/rechtliches/datenschutz.html">Datenschutzerklärung</a>.</p>
+    </div>
+    <button class="btn" style="width:100%;margin-top:8px" id="authBtn">Kostenlos registrieren</button>
+  </form>
+  <div id="authErr"></div>
+</div>
+
+<!-- Löser -->
+<main id="appBox" class="app" hidden>
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="image/*" capture="environment" hidden>
+    <div id="dropText"><div style="font-size:44px">📸</div><b>Foto der Aufgabe machen oder hochladen</b><br><span class="quota">Gut ausleuchten, Aufgabe formatfüllend</span></div>
+    <img id="preview" alt="Vorschau" hidden>
+  </label>
+  <div class="row">
+    <select id="stufe"><option value="">Schulstufe automatisch erkennen</option></select>
+  </div>
+  <div class="row"><input type="text" id="hinweis" maxlength="500" placeholder="Optional: z.B. „nur Aufgabe 3b“ oder „verstehe Schritt 2 nicht“"></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="toggle" role="group" aria-label="Modus"><button id="mLernen" class="on">💡 Lernmodus</button><button id="mLoesung">✅ Lösung</button></div>
+    <div class="toggle" role="group" aria-label="KI-Stufe"><button id="tBasis" class="on">Basis-KI</button><button id="tProfi">Profi-KI</button></div>
+  </div>
+  <button class="btn orange" id="go" style="width:100%" disabled>Aufgabe lösen</button>
+  <div id="out"></div>
+</main>
+
+<footer><a href="/rechtliches/impressum.html">Impressum</a><a href="/rechtliches/datenschutz.html">Datenschutz</a><a href="/rechtliches/agb.html">AGB</a></footer>
+</body>
+</html>
