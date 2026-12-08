@@ -2,7 +2,7 @@
 
 Stand: 8. Dezember 2026
 
-Diese Mappe enthält fünf Einzelpublikationen. Jede ist eigenständig lesbar und nennt Wortlaut-Zitate aus den Regelwerken, offene Daten, Methode, Ergebnis, Einwände, Fragen an den Ausschuss, Grenzen und den Befehl zur Reproduktion.
+Diese Mappe enthält sechs Einzelpublikationen. Jede ist eigenständig lesbar und nennt Wortlaut-Zitate aus den Regelwerken, offene Daten, Methode, Ergebnis, Einwände, Fragen an den Ausschuss, Grenzen und den Befehl zur Reproduktion.
 
 ## Übersicht und ehrliche Einschätzung der Belastbarkeit
 
@@ -13,8 +13,9 @@ Diese Mappe enthält fünf Einzelpublikationen. Jede ist eigenständig lesbar un
 | [P2](P2_Bedarf_und_Verbrauch.md) | Bedarf vs. Verbrauch: gerichtete Abweichung (Prebound/Rebound), Validierung fehlt | **A** | **Hoch für die Befunde** (österreichische Feldstudien). Die Forderung (Validierung) ist schwer abzulehnen. |
 | [P4](P4_Pufferraeume_Strahlung_Exposition.md) | Pufferräume, Strahlung auf opake Bauteile, Windexposition | **B** | **Mittel.** Physikalisch sauber und offengelegt, aber **nicht an echten Gebäuden gemessen**. Als Prüffragen und Messvorschlag vortragen, nicht als Widerlegung. |
 | [P5](P5_Waermepumpe.md) | Wärmepumpen-JAZ: Einflüsse, Feldwerte, fehlende Validierung der H 5056-1 | **A/B** | **Mittel.** Feldwerte belegt, Normtext H 5056-1 nicht eingesehen. Als Fragen vortragen. |
+| [P6](P6_Grundsaetzliche_Methodenschwaechen.md) | **Grundsätzliche Methodenfehler:** Normnutzer ist ein Bemessungsfall, doppelt abgeminderte innere Gewinne, Flächen- statt Belegungsbezug, BGF belohnt dicke Wände, Vollbeheizung, fehlerhafte Herleitung der EU-Schwellen, Strom-Jahresmittelfaktor, keine Reproduzierbarkeitsprüfung | **A** (überwiegend OIB-Wortlaut und Messdaten) | **Hoch.** Belege sind die OIB-eigenen Herleitungen. Wirkungsgrößen aus vereinfachter Monatsbilanz (Stufe B). Prüffrage M2 (Ausnutzungsgrad) mit Normtext klären. |
 
-**Reihenfolge für ein Gespräch:** P1 → P3 → P2. Das sind die Punkte, die auch einer kritischen Prüfung standhalten. P4 und P5 danach als Fragen und Vorschläge.
+**Reihenfolge für ein Gespräch:** P6 (Methodenfehler) → P1 → P3 → P2. Das sind die Punkte, die auch einer kritischen Prüfung standhalten. P4 und P5 danach als Fragen und Vorschläge.
 
 ### Wichtig für die Fairness
 
@@ -69,6 +70,7 @@ Quellen zur Besetzung: Austrian Standards, Meldung „Wärmeschutz-Normung unter
 |---|---|
 | `p1_klimabasis.py`, `p1_grafik.py` | Analyse und Grafik P1 |
 | `p3_konventionen.py` | Analyse P3 |
+| `p6_profil_flaeche.py`, `p6_strom_saison.py` | Analysen P6 |
 | `../analyse_standort.py`, `../standort_puffer.py` | Rechnungen P4 |
 | `../verbrauch_wp.py`, `../waermepumpe.py` | Rechnungen P5 |
 | `../ergebnisse/p1_klimabasis.json`, `p3_konventionen.json`, `standort_puffer.json`, `verbrauch_wp.json` | alle Zahlen |
