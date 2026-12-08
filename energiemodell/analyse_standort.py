@@ -34,37 +34,9 @@ def log(s):
 
 
 # ------------------------------------------------------------------ Wetter laden
-def schnee_tage():
-    r = list(csv.DictReader(open(wg.RAW / "d_schnee_2007_2025.csv")))
-    d = {}
-    for x in r:
-        if x["station"] == "56" and x["time"][5:10] != "02-29":
-            v = x["sh_manu"] or x["sh"]
-            d.setdefault(int(x["time"][:4]), []).append(float(v) if v else 0.0)
-    return d
-
+from wetterjahr import modellwetter, schnee_tage  # noqa: E402
 
 SCHNEE = schnee_tage()
-
-
-def modellwetter(jahr):
-    w = wg.stundenjahr(3202, jahr)
-    hw = wg.stundenjahr(5000, jahr)
-    # Wind: Flughafen Hörsching (freies Gelände, z0 ≈ 0,03 m), Stadtstation ist abgeschattet
-    if hw is not None and hw["wind"] is not None:
-        w["wind_ref"] = hw["wind"]
-        w["te_hoersching"] = hw["te"]
-    else:
-        w["wind_ref"] = w["wind"] * 2.8
-    s = SCHNEE.get(jahr)
-    w["schnee"] = np.repeat(np.array(s[:365] + [0] * (365 - len(s[:365]))), 24) if s else None
-    dni, dhi, _ = sp_.erbs(w["ghi"], SP)
-    alb = np.where(w["schnee"] > 2, 0.6, 0.2) if w["schnee"] is not None else 0.2
-    w["sol"] = {o: sp_.flaechenstrahlung(w["ghi"], dni, dhi, SP, 90, az, alb)
-                for o, az in em.ORIENT.items()}
-    # Wind am Gebäude (Siedlung z0 = 0,3, 6 m Höhe) für das Hauptmodell
-    w["wind"] = sp_.wind_standort(w["wind_ref"], z_geb=6, z0_geb=0.3, z0_mess=0.03)
-    return w
 
 
 log("Lade Wetterjahre ...")

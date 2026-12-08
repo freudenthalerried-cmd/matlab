@@ -8,6 +8,8 @@
 > Ehrlich dazu: Die „Wahrheit“ im Prototyp ist synthetisch. Ob das Verfahren in der Praxis hält, zeigt erst Phase 3 des Plans: die Prüfung an realen Gebäuden.
 
 > **Teil 2:** [Pufferräume, Standort, Wind, Erdreich, Dach und echtes Klima (GeoSphere-Messdaten 1936–2025)](PUFFER_STANDORT.md)
+>
+> **Teil 3:** [Verbrauchsausweis vs. echter Verbrauch, Wärmepumpe in 33 echten Wintern](VERBRAUCH_WAERMEPUMPE.md)
 
 ---
 
