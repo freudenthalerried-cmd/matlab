@@ -1,0 +1,532 @@
+{
+ "A_software": {
+  "ausweise": [
+   {
+    "nr": 1,
+    "ausweis": "dibeo041",
+    "programm": "ArchiPHYSIK",
+    "oib": "2015",
+    "hwb": 0.0,
+    "heb": 0.0,
+    "eeb": 0.0,
+    "peb": 0.0,
+    "co2": 0.0,
+    "fgee": 0.0
+   },
+   {
+    "nr": 8,
+    "ausweis": "infina",
+    "programm": "ECOTECH",
+    "oib": "2023",
+    "hwb": 0.0,
+    "heb": -0.1,
+    "eeb": -0.1,
+    "peb": -0.9,
+    "co2": -0.4,
+    "fgee": 0.0
+   },
+   {
+    "nr": 11,
+    "ausweis": "Sozialzentrum_Schiller",
+    "programm": "ArchiPHYSIK",
+    "oib": "2023",
+    "hwb": -0.0,
+    "heb": 0.0,
+    "eeb": 0.1,
+    "peb": 0.0,
+    "co2": -0.1,
+    "fgee": 0.0
+   },
+   {
+    "nr": 12,
+    "ausweis": "immott_2019",
+    "programm": "ETU",
+    "oib": "2019",
+    "hwb": -0.0,
+    "heb": null,
+    "eeb": 6.5,
+    "peb": 5.9,
+    "co2": 28.7,
+    "fgee": 4.3
+   },
+   {
+    "nr": 13,
+    "ausweis": "tily_2023",
+    "programm": "ArchiPHYSIK",
+    "oib": "2023",
+    "hwb": 0.0,
+    "heb": 0.0,
+    "eeb": 0.0,
+    "peb": 0.0,
+    "co2": 0.0,
+    "fgee": -0.3
+   },
+   {
+    "nr": 14,
+    "ausweis": "Wien_immounited",
+    "programm": "ECOTECH",
+    "oib": "2019",
+    "hwb": 0.0,
+    "heb": -18.7,
+    "eeb": -9.7,
+    "peb": -10.0,
+    "co2": -10.3,
+    "fgee": 4.6
+   },
+   {
+    "nr": 16,
+    "ausweis": "ackhaller",
+    "programm": "GEQ",
+    "oib": "2011",
+    "hwb": -3.2,
+    "heb": null,
+    "eeb": null,
+    "peb": null,
+    "co2": null,
+    "fgee": null
+   },
+   {
+    "nr": 17,
+    "ausweis": "montfort",
+    "programm": "GEQ",
+    "oib": "2011",
+    "hwb": 0.6,
+    "heb": null,
+    "eeb": null,
+    "peb": null,
+    "co2": null,
+    "fgee": null
+   },
+   {
+    "nr": 21,
+    "ausweis": "Wilden_2015",
+    "programm": "ECOTECH",
+    "oib": "2015",
+    "hwb": -0.2,
+    "heb": 1.2,
+    "eeb": 0.7,
+    "peb": 0.6,
+    "co2": 0.8,
+    "fgee": 0.0
+   },
+   {
+    "nr": 22,
+    "ausweis": "Feldkirchen_2019",
+    "programm": "ECOTECH",
+    "oib": "2019",
+    "hwb": -0.0,
+    "heb": 11.2,
+    "eeb": 10.8,
+    "peb": 11.2,
+    "co2": 10.6,
+    "fgee": 8.3
+   },
+   {
+    "nr": 23,
+    "ausweis": "immounited_2023b",
+    "programm": "ECOTECH",
+    "oib": "2023",
+    "hwb": 1.2,
+    "heb": -0.7,
+    "eeb": -0.4,
+    "peb": -0.4,
+    "co2": -0.5,
+    "fgee": 7.2
+   },
+   {
+    "nr": 24,
+    "ausweis": "vorderegger_a",
+    "programm": "GEQ",
+    "oib": "2015",
+    "hwb": 0.1,
+    "heb": 0.1,
+    "eeb": 0.1,
+    "peb": 0.1,
+    "co2": 0.1,
+    "fgee": null
+   },
+   {
+    "nr": 25,
+    "ausweis": "vorderegger_b",
+    "programm": "GEQ",
+    "oib": "2015",
+    "hwb": 0.3,
+    "heb": 0.3,
+    "eeb": 0.1,
+    "peb": 0.2,
+    "co2": 0.3,
+    "fgee": null
+   },
+   {
+    "nr": 26,
+    "ausweis": "EBG_2011",
+    "programm": "ETU",
+    "oib": "2011",
+    "hwb": 7.9,
+    "heb": 6.5,
+    "eeb": 6.0,
+    "peb": 6.0,
+    "co2": 6.0,
+    "fgee": null
+   },
+   {
+    "nr": 34,
+    "ausweis": "Wels_Neustadt",
+    "programm": "GEQ",
+    "oib": "2019",
+    "hwb": 0.0,
+    "heb": -4.2,
+    "eeb": -3.7,
+    "peb": -3.7,
+    "co2": 3.1,
+    "fgee": -4.1
+   },
+   {
+    "nr": 35,
+    "ausweis": "Vbg_Widnau12",
+    "programm": "GEQ",
+    "oib": "2025",
+    "hwb": -0.2,
+    "heb": null,
+    "eeb": null,
+    "peb": null,
+    "co2": null,
+    "fgee": null
+   },
+   {
+    "nr": 36,
+    "ausweis": "Vbg_Klaudiastr",
+    "programm": "GEQ",
+    "oib": "2025",
+    "hwb": 0.4,
+    "heb": null,
+    "eeb": null,
+    "peb": null,
+    "co2": null,
+    "fgee": null
+   },
+   {
+    "nr": 37,
+    "ausweis": "Vbg_Maeder",
+    "programm": "GEQ",
+    "oib": "2025",
+    "hwb": 0.4,
+    "heb": null,
+    "eeb": null,
+    "peb": null,
+    "co2": null,
+    "fgee": null
+   },
+   {
+    "nr": 39,
+    "ausweis": "EBG_b",
+    "programm": "ETU",
+    "oib": "2011",
+    "hwb": -0.4,
+    "heb": -0.6,
+    "eeb": -0.6,
+    "peb": -0.7,
+    "co2": -0.6,
+    "fgee": null
+   },
+   {
+    "nr": 40,
+    "ausweis": "vorderegger_c",
+    "programm": "ECOTECH",
+    "oib": "2015",
+    "hwb": 0.0,
+    "heb": null,
+    "eeb": 0.1,
+    "peb": 0.1,
+    "co2": 0.1,
+    "fgee": null
+   },
+   {
+    "nr": 42,
+    "ausweis": "immounited_2019c",
+    "programm": "ECOTECH",
+    "oib": "2019",
+    "hwb": -0.2,
+    "heb": 17.1,
+    "eeb": 7.7,
+    "peb": 7.1,
+    "co2": 7.3,
+    "fgee": -1.4
+   },
+   {
+    "nr": 43,
+    "ausweis": "Wien_Dachgeschoss",
+    "programm": "ECOTECH",
+    "oib": "2015",
+    "hwb": 0.2,
+    "heb": 0.2,
+    "eeb": 0.1,
+    "peb": 0.1,
+    "co2": 0.0,
+    "fgee": -1.2
+   },
+   {
+    "nr": 47,
+    "ausweis": "immott_2015",
+    "programm": "ETU",
+    "oib": "2015",
+    "hwb": 0.0,
+    "heb": 0.3,
+    "eeb": 0.3,
+    "peb": 0.3,
+    "co2": 0.4,
+    "fgee": -2.9
+   },
+   {
+    "nr": 48,
+    "ausweis": "Innsbruck_Karmelitergasse",
+    "programm": "GEQ",
+    "oib": "2019",
+    "hwb": 0.0,
+    "heb": -0.0,
+    "eeb": -0.0,
+    "peb": 0.0,
+    "co2": 0.0,
+    "fgee": 0.0
+   },
+   {
+    "nr": 49,
+    "ausweis": "Sozialbau_01580",
+    "programm": "GEQ",
+    "oib": "2011",
+    "hwb": 0.0,
+    "heb": -0.2,
+    "eeb": -0.1,
+    "peb": -0.2,
+    "co2": -0.1,
+    "fgee": null
+   },
+   {
+    "nr": 53,
+    "ausweis": "arwag_GLG6",
+    "programm": "ArchiPHYSIK",
+    "oib": "2015",
+    "hwb": 0.2,
+    "heb": -0.1,
+    "eeb": 0.1,
+    "peb": -0.0,
+    "co2": 0.0,
+    "fgee": 0.0
+   },
+   {
+    "nr": 55,
+    "ausweis": "Klagenfurt_Drogenberatung",
+    "programm": "GEQ",
+    "oib": "2019",
+    "hwb": -0.0,
+    "heb": 0.0,
+    "eeb": -0.0,
+    "peb": 0.0,
+    "co2": -0.4,
+    "fgee": 0.0
+   }
+  ],
+  "gesamt": {
+   "hwb": {
+    "n": 27,
+    "ok_1_5": 25,
+    "max_abs": 7.9
+   },
+   "heb": {
+    "n": 20,
+    "ok_1_5": 15,
+    "max_abs": 18.7
+   },
+   "eeb": {
+    "n": 22,
+    "ok_1_5": 16,
+    "max_abs": 10.8
+   },
+   "peb": {
+    "n": 22,
+    "ok_1_5": 16,
+    "max_abs": 11.2
+   },
+   "co2": {
+    "n": 22,
+    "ok_1_5": 16,
+    "max_abs": 28.7
+   },
+   "fgee": {
+    "n": 16,
+    "ok_1_5": 10,
+    "max_abs": 8.3
+   }
+  },
+  "gruppen": {
+   "ArchiPHYSIK / OIB 2015": {
+    "n": 2,
+    "max_abs": 0.2,
+    "ausreisser_gt3": 0
+   },
+   "ArchiPHYSIK / OIB 2023": {
+    "n": 2,
+    "max_abs": 0.3,
+    "ausreisser_gt3": 0
+   },
+   "ECOTECH / OIB 2015": {
+    "n": 3,
+    "max_abs": 1.2,
+    "ausreisser_gt3": 0
+   },
+   "ECOTECH / OIB 2019": {
+    "n": 3,
+    "max_abs": 18.7,
+    "ausreisser_gt3": 3
+   },
+   "ECOTECH / OIB 2023": {
+    "n": 2,
+    "max_abs": 7.2,
+    "ausreisser_gt3": 1
+   },
+   "ETU / OIB 2011": {
+    "n": 2,
+    "max_abs": 7.9,
+    "ausreisser_gt3": 1
+   },
+   "ETU / OIB 2015": {
+    "n": 1,
+    "max_abs": 2.9,
+    "ausreisser_gt3": 0
+   },
+   "ETU / OIB 2019": {
+    "n": 1,
+    "max_abs": 28.7,
+    "ausreisser_gt3": 1
+   },
+   "GEQ / OIB 2011": {
+    "n": 3,
+    "max_abs": 3.2,
+    "ausreisser_gt3": 1
+   },
+   "GEQ / OIB 2015": {
+    "n": 2,
+    "max_abs": 0.3,
+    "ausreisser_gt3": 0
+   },
+   "GEQ / OIB 2019": {
+    "n": 3,
+    "max_abs": 4.2,
+    "ausreisser_gt3": 1
+   },
+   "GEQ / OIB 2025": {
+    "n": 3,
+    "max_abs": 0.4,
+    "ausreisser_gt3": 0
+   }
+  }
+ },
+ "B_norm_alt_neu": {
+  "klima_te_monat": {
+   "1961_1990": [
+    -1.27,
+    1.0,
+    5.02,
+    9.87,
+    14.48,
+    17.46,
+    19.08,
+    18.64,
+    15.21,
+    10.15,
+    4.19,
+    0.27
+   ],
+   "2016_2025": [
+    1.39,
+    4.43,
+    7.7,
+    11.82,
+    15.74,
+    21.03,
+    21.74,
+    21.63,
+    17.15,
+    11.99,
+    5.64,
+    2.62
+   ]
+  },
+  "hgt": {
+   "1961_1990": 3350.9775986439836,
+   "2016_2025": 2857.6779505300356
+  },
+  "schritte": [
+   {
+    "schritt": "Ausweis (alte Normwerte)",
+    "HWB": 250.0103612926338,
+    "HEB": 354.76698774505564,
+    "E_kWh": 49667.37828430779
+   },
+   {
+    "schritt": "Klima 1961–90 (3351 Kd) → 2016–25 (2858 Kd)",
+    "quelle": "GeoSphere Austria, Linz, Tagesmittel",
+    "stufe": "A",
+    "HWB": 202.13274599110673,
+    "HEB": 290.1322070879941,
+    "E_kWh": 40618.50899231918,
+    "delta_HWB_prozent": -19.2
+   },
+   {
+    "schritt": "Raumtemperatur 20,0 → 19.0 °C (Nachtabsenkung 3 K)",
+    "quelle": "Nutzerverhalten, Prebound-Studien",
+    "stufe": "A Ursache / B Größe",
+    "HWB": 182.17932910003051,
+    "HEB": 263.1950942850412,
+    "E_kWh": 36847.313199905766,
+    "delta_HWB_prozent": -9.9
+   },
+   {
+    "schritt": "Innere Gewinne 3,75 → 2.78 W/m² (3 Personen, 140 m²)",
+    "quelle": "Haushaltsprofil im Modell",
+    "stufe": "B",
+    "HWB": 186.73787811109963,
+    "HEB": 269.34913544998454,
+    "E_kWh": 37708.878962997835,
+    "delta_HWB_prozent": 2.5
+   },
+   {
+    "schritt": "Luftwechsel 0,40 → 0,28 1/h",
+    "quelle": "kalibriert (Teil 1), Blower-Door nötig",
+    "stufe": "B",
+    "HWB": 180.39226498830132,
+    "HEB": 260.7825577342068,
+    "E_kWh": 36509.55808278896,
+    "delta_HWB_prozent": -3.4
+   },
+   {
+    "schritt": "U-Werte Katalog → 20 % besser",
+    "quelle": "kalibriert (Teil 1), typisch für Bestand",
+    "stufe": "B/C",
+    "HWB": 147.4924161290038,
+    "HEB": 216.36776177415516,
+    "E_kWh": 30291.48664838172,
+    "delta_HWB_prozent": -18.2
+   },
+   {
+    "schritt": "Temperaturfaktor Dachraum 0,90 → 0,85",
+    "quelle": "dynamische Pufferraumrechnung (Teil 2)",
+    "stufe": "B",
+    "HWB": 146.00803795646556,
+    "HEB": 214.36385124122853,
+    "E_kWh": 30010.939173771993,
+    "delta_HWB_prozent": -1.0
+   },
+   {
+    "schritt": "Temperaturfaktor Keller 0,50 → 0,49",
+    "quelle": "Erdreichmodell (Teil 2)",
+    "stufe": "B",
+    "HWB": 145.6782370605523,
+    "HEB": 213.91862003174563,
+    "E_kWh": 29948.60680444439,
+    "delta_HWB_prozent": -0.2
+   }
+  ],
+  "gesamt_HWB_prozent": -41.7
+ }
+}
