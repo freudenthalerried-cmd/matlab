@@ -255,3 +255,7 @@ Eigenes Gebäude: In `demo.py` werden `Gebaeude(...)` (Bauteile, Fenster), `Nutz
 | `energiemodell.py` | Wetter, Gebäude, Monatsbilanz, RC-Stundenmodell, Bayes-Kalibrierung, ASHRAE 14, WP-JAZ |
 | `demo.py` | kompletter Durchlauf und Diagramme |
 | `ergebnisse/` | Diagramme und alle Kennzahlen als JSON |
+
+
+## Publikationen für OIB und Normenausschuss
+Fünf Einzelpublikationen mit Belegen, Fragen und Vorschlägen: [publikationen/README.md](publikationen/README.md)

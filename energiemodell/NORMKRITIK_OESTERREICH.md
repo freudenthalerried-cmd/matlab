@@ -88,8 +88,8 @@ Energieabrechnungen 2011–2017 von 15 Objekten in und um Wien wurden mit 49 Ene
 **Bewertung:**
 - Das Referenzklima soll Gebäude österreichweit vergleichbar machen und nicht Linz abbilden. Den HWB_Ref selbst „widerlegt“ das also nicht.
 - **Widerlegt ist aber jede Verwendung als Verbrauchsprognose:** Für einen Standort wie Linz entspricht das Referenzklima dem Klima von vor 40–50 Jahren.
-- Auf welcher Messperiode das **Standortklima** im Klimamodell der B 8110-5 beruht, habe ich nicht geprüft. **Hier liegt ein mögliches systematisches Plus von 10–20 %.**
-- Seit der Ausgabe 2019 verwendet die B 8110-5 laut ArchiPHYSIK eine andere Heizgradtag-Definition (22/14 statt 20/12). Werte verschiedener Normfassungen sind daher nicht direkt vergleichbar.
+- **Inzwischen geprüft:** Laut OIB-RL 6 (2019 und Sept. 2025) beruht das Standortklima auf den Jahren **1978–2007**. Die Auswertung mit 10 Stationen steht in [publikationen/P1](publikationen/P1_Klimadatenbasis.md): Standort-HWB 8–16 % zu hoch. Die Linz-Zahlen oben sind dort mit einheitlicher Lückenbehandlung neu gerechnet.
+- Die Ausgaben 2019 und 2023 rechnen mit 22/14, davor und ab 2025 mit 20/12. Werte verschiedener Ausgaben sind daher nicht direkt vergleichbar, siehe [publikationen/P3](publikationen/P3_Rechenkonventionen.md).
 
 ### 2.5 Wärmepumpen in Bestandsgebäuden (Fraunhofer ISE, 77 Anlagen, Abschluss 2025)
 Gemessen wurden im Mittel **JAZ 3,4 für Luft/Wasser** und **etwa 4,3 für Sole/Wasser**, bei einer Spanne von 2,6–5,4. Datenblattwerte und vereinfachte Ansätze liegen typisch deutlich darüber. In meinem Stundenmodell mit echtem Linzer Wetter liegt Luft/Wasser je nach Vorlauf bei 3,0–3,7 (Teil 3).
