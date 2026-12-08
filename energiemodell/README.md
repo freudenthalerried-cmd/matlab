@@ -7,6 +7,8 @@
 > Ein **stündliches Gebäudemodell, das per Bayes-Kalibrierung an echte Abrechnungen angepasst wird**, trifft im Prototyp den Verbrauch des Folgejahres auf etwa 1 % genau. Die Sanierungsersparnis trifft es auf etwa 3,5 %. Der Ausweis liegt bei beidem rund 36 % zu hoch.
 > Ehrlich dazu: Die „Wahrheit“ im Prototyp ist synthetisch. Ob das Verfahren in der Praxis hält, zeigt erst Phase 3 des Plans: die Prüfung an realen Gebäuden.
 
+> **Teil 2:** [Pufferräume, Standort, Wind, Erdreich, Dach und echtes Klima (GeoSphere-Messdaten 1936–2025)](PUFFER_STANDORT.md)
+
 ---
 
 ## 1. Was der Energieausweis rechnet
