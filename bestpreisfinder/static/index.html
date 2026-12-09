@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestpreisfinder</title>
+<style>
+  :root{--b:#2563eb;--bg:#f4f6fa;--card:#fff;--tx:#1e293b;--mu:#64748b;--ok:#16a34a}
+  *{box-sizing:border-box} body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+  header{background:var(--b);color:#fff;padding:14px 20px;font-weight:600}
+  #chat{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+  .msg{margin:12px 0;max-width:100%}
+  .bot{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px #0001}
+  .me{background:var(--b);color:#fff;border-radius:14px;padding:10px 14px;margin-left:auto;width:fit-content;max-width:85%}
+  .item{display:flex;gap:12px;align-items:center;border-top:1px solid #e2e8f0;padding:10px 0}
+  .item:first-of-type{border-top:0}
+  .item img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:8px}
+  .info{flex:1;min-width:0} .title{font-weight:600} .meta{color:var(--mu);font-size:13px}
+  .price{font-weight:700;font-size:17px;white-space:nowrap}
+  .btn{display:inline-block;margin-top:4px;background:var(--ok);color:#fff;text-decoration:none;padding:6px 12px;border-radius:8px;font-size:13px}
+  details{margin-top:4px;font-size:13px;color:var(--mu)} details a{color:var(--b)}
+  form{position:fixed;bottom:0;left:0;right:0;background:#fffe;backdrop-filter:blur(6px);border-top:1px solid #e2e8f0;padding:12px}
+  form div{max-width:760px;margin:0 auto;display:flex;gap:8px}
+  input{flex:1;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font:inherit}
+  button{padding:0 18px;border:0;border-radius:12px;background:var(--b);color:#fff;font:inherit;cursor:pointer}
+  footer{max-width:760px;margin:0 auto;padding:0 16px 8px;font-size:12px;color:var(--mu)}
+</style>
+</head>
+<body>
+<header>Bestpreisfinder</header>
+<div id="chat">
+  <div class="msg bot">Hi! Was suchst du? Z. B. <b>Akku-Bohrschrauber unter 80 €</b>. Ich zeige dir das günstigste Angebot inkl. Versand.</div>
+</div>
+<form id="f"><div><input id="q" placeholder="Produkt suchen, z. B. Bohrmaschine unter 100 €" autocomplete="off" required><button>Suchen</button></div></form>
+<footer>Werbung/Affiliate: Bei Kauf über markierte Links erhalten wir ggf. eine Provision. Preise ohne Gewähr, Stand der letzten Aktualisierung.</footer>
+<script>
+const chat = document.getElementById('chat');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => Number(n).toLocaleString('de-AT',{style:'currency',currency:'EUR'});
+function add(html, cls){ const d=document.createElement('div'); d.className='msg '+cls; d.innerHTML=html; chat.appendChild(d); window.scrollTo(0,document.body.scrollHeight); return d; }
+function bold(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
+function card(r){
+  const offers = r.offers.map(o => `<div>${esc(o.shop)}: ${eur(o.total)} <a href="/go/${o.offer_id}" target="_blank" rel="sponsored nofollow">kaufen</a></div>`).join('');
+  return `<div class="item">
+    ${r.image ? `<img src="${esc(r.image)}" alt="">` : ''}
+    <div class="info"><div class="title">${esc(r.title)}</div><div class="meta">${esc(r.brand||'')} · bei ${esc(r.shop)}</div>
+      <a class="btn" href="/go/${r.offer_id}" target="_blank" rel="sponsored nofollow">Zum Angebot</a>
+      ${r.offers.length>1 ? `<details><summary>${r.offers.length} Shops vergleichen</summary>${offers}</details>` : ''}
+    </div>
+    <div class="price">${eur(r.total)}</div></div>`;
+}
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = document.getElementById('q').value.trim(); if(!q) return;
+  add(esc(q), 'me'); e.target.reset();
+  const wait = add('…', 'bot');
+  try{
+    const r = await (await fetch('/api/chat?q='+encodeURIComponent(q))).json();
+    wait.innerHTML = `<div>${bold(r.text)}</div>` + r.results.map(card).join('');
+  }catch(err){ wait.textContent = 'Fehler bei der Suche.'; }
+  window.scrollTo(0,document.body.scrollHeight);
+});
+</script>
+</body>
+</html>
