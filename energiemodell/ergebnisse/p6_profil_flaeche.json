@@ -1,0 +1,92 @@
+{
+ "qi_W_m2": {
+  "Norm (0,8·0,8 bzw. 0,8)": 2.14967922253057,
+  "ohne Nutzbarkeitsabschlag (nur 0,8 Effizienz)": 2.6870990281632126,
+  "physikalisch vollständig": 3.0849011824642893
+ },
+ "n_L": {
+  "Norm 10 l/s, 24/7": 0.28,
+  "7 l/s „durchschnittlich“, 24/7": 0.197,
+  "OIB-Beispiel 7 l/s, 12 h": 0.1
+ },
+ "a": {
+  "unsaniert": {
+   "Norm (0,8·0,8 bzw. 0,8)": 231.5718183960536,
+   "ohne Nutzbarkeitsabschlag (nur 0,8 Effizienz)": 228.7367135632783,
+   "physikalisch vollständig": 226.66984916493914
+  },
+  "saniert": {
+   "Norm (0,8·0,8 bzw. 0,8)": 54.68063542719309,
+   "ohne Nutzbarkeitsabschlag (nur 0,8 Effizienz)": 52.29399155274728,
+   "physikalisch vollständig": 50.58537319685382
+  },
+  "Neubau": {
+   "Norm (0,8·0,8 bzw. 0,8)": 30.767713421286174,
+   "ohne Nutzbarkeitsabschlag (nur 0,8 Effizienz)": 28.687598703824296,
+   "physikalisch vollständig": 27.216113131612147
+  }
+ },
+ "b": {
+  "unsaniert": {
+   "Norm 10 l/s, 24/7": 231.5718183960536,
+   "7 l/s „durchschnittlich“, 24/7": 225.99033814536077,
+   "OIB-Beispiel 7 l/s, 12 h": 219.47152426860768
+  },
+  "saniert": {
+   "Norm 10 l/s, 24/7": 54.68063542719309,
+   "7 l/s „durchschnittlich“, 24/7": 49.42836980882803,
+   "OIB-Beispiel 7 l/s, 12 h": 43.360039443560254
+  },
+  "Neubau": {
+   "Norm 10 l/s, 24/7": 30.767713421286174,
+   "7 l/s „durchschnittlich“, 24/7": 25.888230869428916,
+   "OIB-Beispiel 7 l/s, 12 h": 20.36943297272226
+  }
+ },
+ "c": {
+  "10 cm": {
+   "BGF_plus_prozent": 3.9805825242718473,
+   "HWB_je_m2_minus_prozent": 3.828197945845002
+  },
+  "16 cm": {
+   "BGF_plus_prozent": 6.406213592233012,
+   "HWB_je_m2_minus_prozent": 6.020525847092662
+  },
+  "20 cm": {
+   "BGF_plus_prozent": 8.03883495145632,
+   "HWB_je_m2_minus_prozent": 7.44069015097053
+  },
+  "30 cm": {
+   "BGF_plus_prozent": 12.174757281553394,
+   "HWB_je_m2_minus_prozent": 10.853384109399345
+  }
+ },
+ "d": {
+  "Linie_aus_54": 32.225806451612904,
+  "mu_exakt": 41.724197233619144,
+  "OIB": {
+   "mu": 43,
+   "sigma": 16.7
+  },
+  "OIB-sigma (z=2,575)": {
+   "sigma": 16.7,
+   "P84": 59.60744664960288,
+   "P74": 53.74386827006171
+  },
+  "„99 % > 0“ korrekt (z=2,326)": {
+   "sigma": 18.483907965711712,
+   "P84": 61.381467989025566,
+   "P74": 54.89153726344617
+  },
+  "Endenergie→Nutzwärme e=1.2": {
+   "mu": 35.833333333333336,
+   "P84": 51.15122332418797,
+   "P74": 45.74294771953848
+  },
+  "Endenergie→Nutzwärme e=1.4": {
+   "mu": 30.714285714285715,
+   "P84": 43.84390570644683,
+   "P74": 39.20824090246155
+  }
+ }
+}
