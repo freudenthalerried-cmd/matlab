@@ -13,6 +13,7 @@
     <header class="gruen-kopf">
       <h1>Baustellen</h1>
       <div class="kopf-knoepfe">
+        <button id="woche-button" class="kopf-knopf woche-knopf" type="button" title="Wochenplan: welche Baustellen diese Woche fällig sind" aria-label="Wochenplan">&#128197;<span id="woche-zahl" class="woche-zahl" hidden></span></button>
         <button id="liste-drucken" class="kopf-knopf" type="button" title="Drucken">&#128424;&#65039;</button>
         <button id="liste-bausteine" class="kopf-knopf" type="button" title="Textbausteine">&#128218;</button>
         <button id="neu-button" class="kopf-knopf kopf-knopf-text" type="button" title="Neue Baustelle">+ Neu</button>
@@ -210,6 +211,22 @@
         </div>
       </div>
       <div id="navi-status" class="geo-status"></div>
+    </div>
+  </div>
+
+  <!-- Wochenplan: Baustellen im 14-Tage-Rhythmus -->
+  <div id="woche-panel" class="woche-panel" hidden>
+    <div class="panel-header">
+      <span id="woche-titel">&#128197; Wochenplan</span>
+      <button id="woche-close" class="tool-button" type="button" aria-label="Schließen">&times;</button>
+    </div>
+    <div class="woche-inhalt">
+      <div id="woche-tage" class="woche-tage" aria-label="Fällige Baustellen je Wochentag"></div>
+      <div id="woche-liste"></div>
+      <div class="woche-fuss">
+        <button id="woche-ics" class="chip" type="button">&#128197; Diese Woche in den Kalender (.ics)</button>
+        <span class="panel-hint">Letzte Begehung = neuestes Protokoll in der App. Fehlt eins, unter &#9881; das Datum eintragen.</span>
+      </div>
     </div>
   </div>
 
