@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baustellen 14-Tage-Rhythmus</title>
+<meta name="claude:search" content="Übersicht über Baustellenbesuche im 14-Tage-Rhythmus. Zeigt pro Baustelle die letzten Begehungen auf einer Zeitachse, den nächsten fälligen Termin und ob ein Besuch überfällig ist. Aufgebaut wie eine Bautafel mit Zeitleiste und Statuskarten.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: nüchtern, Baustellen-Arbeitsblatt, sofort lesbar
+   IDEA: Bautafel / Terminplan auf der Baustelle
+   PICTURE: Zeitachse Sept–Jan, Punkte = Begehungen, Ring = fällig, Linie = heute
+   COLOUR and TYPE: Signalgelb-Streifen, Schwarz, Weiß, Rot für überfällig; Space Grotesk + Inter
+   LAYOUT: Titelstreifen, Statuskarten, darunter Zeitachse, darunter Liste */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#666,#a0a0a0);--rule:light-dark(#e3e3e3,#2a2c30);--y:#ffc20e;--red:#d62828;--ok:#1f7a4d;--card:light-dark(#fafafa,#191b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.strip{background:var(--y);color:#141414;padding:22px max(5vw,16px);background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(0,0,0,.06) 22px 44px)}
+h1{font:700 clamp(28px,4.5vw,44px)/1.05 'Space Grotesk',sans-serif;margin:0;text-wrap:balance}
+.strip p{margin:6px 0 0;font-size:15px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.card h2{font:700 20px/1.2 'Space Grotesk',sans-serif;margin:0 0 10px}
+.big{font:700 clamp(26px,4vw,34px)/1.1 'Space Grotesk',sans-serif;white-space:nowrap}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;color:#fff;margin-top:8px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:15px;border-top:1px solid var(--rule);padding-top:8px;margin-top:10px}
+.row span:last-child{white-space:nowrap;font-weight:600}
+h3{font:700 18px 'Space Grotesk',sans-serif;margin:0 0 12px}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);margin-top:10px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule)}th{font-size:13px;color:var(--mut);font-weight:600}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="strip"><h1>Baustellen-Rhythmus: alle 14 Tage vor Ort</h1><p>Letzte Begehung, nächster fälliger Besuch, Status – Stand: <b id="today"></b></p></header>
+<section class="band"><div class="cards" id="cards"></div></section>
+<section class="band"><h3>Zeitachse der Begehungen</h3><div class="fig"><svg id="tl" role="img" aria-label="Zeitachse der Begehungen"></svg></div>
+<div class="leg"><span><i style="background:var(--ink)"></i>Begehung (Protokoll)</span><span><i style="border:2px solid var(--y);background:transparent"></i>nächster Soll-Termin</span><span><i style="background:var(--red)"></i>überfällig</span><span><i style="background:var(--y);border-radius:0;width:3px"></i>heute</span></div></section>
+<section class="band"><h3>Alle Begehungen</h3><table class="stack"><thead><tr><th>Baustelle</th><th>Datum</th><th>Abstand</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">Quelle: Begehungsprotokolle von protokoll@freudenthaler-bau.at. Ein Besuch ohne versendetes Protokoll ist hier nicht erfasst.</p></section>
+<script>{
+const SITES=[
+ {n:'VS Pasching (Langholzfeld)',v:['2026-09-23','2026-10-14','2026-11-05','2026-11-19']},
+ {n:'Straß im Attergau – VS + KIGA',v:['2026-10-21','2026-11-04','2026-11-18','2026-12-01']}
+];
+const INT=14,D=864e5;
+const p=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const n=new Date(),T=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+const f=d=>d.toLocaleDateString('de-AT',{weekday:'short',day:'2-digit',month:'2-digit'});
+const add=(d,k)=>new Date(d.getTime()+k*D);
+const days=(a,b)=>Math.round((b-a)/D);
+document.getElementById('today').textContent=T.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const S=SITES.map(s=>{const v=s.v.map(p),last=v[v.length-1],due=add(last,INT),diff=days(T,due);return{...s,v,last,due,diff}});
+document.getElementById('cards').innerHTML=S.map(s=>{
+ const od=s.diff<0,soon=s.diff>=0&&s.diff<=3;
+ const col=od?'var(--red)':soon?'#b8860b':'var(--ok)';
+ const txt=od?`${-s.diff} Tage überfällig – sofort hin`:s.diff===0?'heute fällig':`in ${s.diff} Tagen fällig`;
+ return `<div class="card"><h2>${s.n}</h2><div class="note">Nächster Besuch</div><div class="big" style="color:${od?'var(--red)':'inherit'}">${od?'ab sofort':f(s.due)}</div><span class="tag" style="background:${col}">${txt}</span>
+ <div class="row"><span>Letzte Begehung</span><span>${f(s.last)}</span></div>
+ <div class="row"><span>Soll-Termin war</span><span>${f(s.due)}</span></div>
+ <div class="row"><span>Danach</span><span>${f(add(od?T:s.due,INT))}</span></div></div>`}).join('');
+document.getElementById('tb').innerHTML=S.flatMap(s=>s.v.map((d,i)=>`<tr><td>${s.n}</td><td>${f(d)}</td><td>${i?days(s.v[i-1],d)+' Tage':'–'}</td></tr>`).reverse()).join('');
+const svg=document.getElementById('tl');
+const start=new Date(2026,8,15),end=add(T,40);
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,L=W<520?8:170,R=16,top=34,rh=(H-top-20)/S.length;
+ const x=d=>L+(W-L-R)*(d-start)/(end-start);let o='';
+ for(let m=new Date(start.getFullYear(),start.getMonth()+1,1);m<end;m=new Date(m.getFullYear(),m.getMonth()+1,1)){const X=x(m);o+=`<line x1="${X}" x2="${X}" y1="${top-6}" y2="${H-10}" stroke="var(--rule)"/><text x="${X+4}" y="${top-12}" font-size="12" fill="var(--mut)">${m.toLocaleDateString('de-AT',{month:W<520?'short':'long'})}</text>`}
+ S.forEach((s,i)=>{const y=top+rh*i+rh/2;
+  o+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-width="2"/>`;
+  if(W>=520)o+=`<text x="0" y="${y+4}" font-size="13" font-weight="600" fill="var(--ink)">${s.n.split(' – ')[0].slice(0,22)}</text>`;
+  else o+=`<text x="${L}" y="${y-14}" font-size="12" font-weight="600" fill="var(--ink)">${s.n.split(' – ')[0]}</text>`;
+  s.v.forEach(d=>o+=`<circle cx="${x(d)}" cy="${y}" r="7" fill="var(--ink)"/>`);
+  const od=s.diff<0;
+  o+=`<line x1="${x(s.last)}" x2="${x(od?T:s.due)}" y1="${y}" y2="${y}" stroke="${od?'var(--red)':'var(--y)'}" stroke-width="4"/>`;
+  o+=`<circle cx="${x(s.due)}" cy="${y}" r="8" fill="${od?'var(--red)':'var(--bg)'}" stroke="${od?'var(--red)':'var(--y)'}" stroke-width="3"/>`;
+  const lx=Math.min(x(s.due),W-R-60);o+=`<text x="${lx}" y="${y+24}" font-size="12" text-anchor="middle" fill="${od?'var(--red)':'var(--mut)'}">${s.due.getDate()}.${s.due.getMonth()+1}.</text>`});
+ const tx=x(T);o+=`<line x1="${tx}" x2="${tx}" y1="${top-6}" y2="${H-10}" stroke="var(--y)" stroke-width="3"/><text x="${tx}" y="${H}" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">heute</text>`;
+ svg.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}</script></body></html>
