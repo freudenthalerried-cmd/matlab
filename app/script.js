@@ -403,6 +403,7 @@
     viewListe.hidden = false;
     bausteinePanel.hidden = true;
     renderGruppen();
+    wocheZaehlen();
   }
 
   zurueckButton.addEventListener('click', function () {
@@ -2553,11 +2554,329 @@
     if (erkannteBaustelle) oeffneNavi(erkannteBaustelle);
   });
 
+  // ---------- Wochenplan: Baustellen im 14-Tage-Rhythmus ----------
+  // Letzte Begehung = neuestes Datum aus Protokollkopf, Einträgen, Drive-Protokollen
+  // oder von Hand eingetragen (bp_rhythmus). Fällig = letzte Begehung + Rhythmus.
+
+  const wocheButton = document.getElementById('woche-button');
+  const wocheZahl = document.getElementById('woche-zahl');
+  const wochePanel = document.getElementById('woche-panel');
+  const wocheClose = document.getElementById('woche-close');
+  const wocheTitel = document.getElementById('woche-titel');
+  const wocheTage = document.getElementById('woche-tage');
+  const wocheListe = document.getElementById('woche-liste');
+  const wocheIcs = document.getElementById('woche-ics');
+
+  let rhythmus = ladeJson('bp_rhythmus', {}); // ID -> {tage, letzte:'JJJJ-MM-TT', aus:'JJJJ-MM-TT'}
+  let wocheOffeneEinstellung = null;
+  const WOCHENTAGE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+
+  function zwei(n) { return (n < 10 ? '0' : '') + n; }
+  function heuteDatum() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function isoDatum(d) { return d.getFullYear() + '-' + zwei(d.getMonth() + 1) + '-' + zwei(d.getDate()); }
+  function ausIso(s) { const a = String(s).split('-').map(Number); return new Date(a[0], a[1] - 1, a[2]); }
+  function plusTage(d, n) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function tageBis(a, b) { return Math.round((b - a) / 86400000); }
+  function montag(d) { return plusTage(d, -((d.getDay() + 6) % 7)); }
+  function kurzDatum(d) { return WOCHENTAGE[(d.getDay() + 6) % 7] + ' ' + zwei(d.getDate()) + '.' + zwei(d.getMonth() + 1) + '.'; }
+
+  function letzteBegehung(bs) {
+    let best = null;
+    function nimm(d) { if (d && !isNaN(d) && (!best || d > best)) best = d; }
+    Object.keys(koepfe).forEach(function (k) {
+      if (k.indexOf(bs.id + ':') === 0 && koepfe[k] && koepfe[k].datum) nimm(ausIso(koepfe[k].datum));
+    });
+    eintraege.forEach(function (e) {
+      if ((e.bs === bs.id || (!e.bs && e.ort === bs.name)) && e.ts) {
+        const d = new Date(e.ts);
+        nimm(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+      }
+    });
+    (bs.protokolle || []).forEach(function (p) {
+      const m = /^(\d{1,2})\.(\d{1,2})\.(\d{2,4})/.exec(p.titel || '');
+      if (m) { let j = +m[3]; if (j < 100) j += 2000; nimm(new Date(j, +m[2] - 1, +m[1])); }
+    });
+    const r = rhythmus[bs.id];
+    if (r && r.letzte) nimm(ausIso(r.letzte));
+    const h = heuteDatum();
+    return best && best > h ? h : best;
+  }
+
+  function planFuer(bs) {
+    const r = rhythmus[bs.id] || {};
+    const tage = r.tage === 0 ? 0 : (r.tage || 14);
+    const letzte = letzteBegehung(bs);
+    const plan = { bs: bs, tage: tage, letzte: letzte, faellig: null, ausgesetzt: false };
+    if (!tage || !letzte) return plan;
+    let f = plusTage(letzte, tage);
+    if (r.aus) {
+      const bis = ausIso(r.aus);
+      if (bis > heuteDatum() && f < bis) { f = bis; plan.ausgesetzt = true; }
+    }
+    plan.faellig = f;
+    return plan;
+  }
+
+  function wochenPlaene() {
+    const h = heuteDatum(), mo = montag(h), so = plusTage(mo, 6), naechsterSo = plusTage(mo, 13);
+    const gruppen = { ueber: [], woche: [], naechste: [], spaeter: [], ohne: [], alt: [], aus: [] };
+    alleBaustellen().filter(function (bs) { return bs.aktiv !== false; }).forEach(function (bs) {
+      const p = planFuer(bs);
+      if (!p.tage) gruppen.aus.push(p);
+      else if (!p.faellig) gruppen.ohne.push(p);
+      // Seit über 60 Tagen nicht dort und nichts von Hand gesetzt: vermutlich ruhend/fertig.
+      else if (tageBis(p.letzte, h) > 60 && !rhythmus[bs.id]) gruppen.alt.push(p);
+      else if (p.faellig < h) gruppen.ueber.push(p);
+      else if (p.faellig <= so) gruppen.woche.push(p);
+      else if (p.faellig <= naechsterSo) gruppen.naechste.push(p);
+      else gruppen.spaeter.push(p);
+    });
+    function nachDatum(a, b) {
+      return (a.faellig - b.faellig) || GRUPPEN.indexOf(a.bs.gruppe) - GRUPPEN.indexOf(b.bs.gruppe) || a.bs.name.localeCompare(b.bs.name);
+    }
+    ['ueber', 'woche', 'naechste', 'spaeter'].forEach(function (k) { gruppen[k].sort(nachDatum); });
+    gruppen.ohne.sort(function (a, b) { return a.bs.name.localeCompare(b.bs.name); });
+    return { h: h, mo: mo, so: so, g: gruppen };
+  }
+
+  function wocheZaehlen() {
+    const w = wochenPlaene();
+    const n = w.g.ueber.length + w.g.woche.filter(function (p) { return !p.ausgesetzt; }).length;
+    wocheZahl.textContent = n;
+    wocheZahl.hidden = !n;
+    wocheZahl.classList.toggle('woche-zahl-rot', w.g.ueber.length > 0);
+  }
+
+  function speichereRhythmus(id, aenderung) {
+    const r = Object.assign({}, rhythmus[id] || {}, aenderung);
+    Object.keys(r).forEach(function (k) { if (r[k] === null || r[k] === '') delete r[k]; });
+    if (Object.keys(r).length) rhythmus[id] = r; else delete rhythmus[id];
+    speichereJson('bp_rhythmus', rhythmus);
+    renderWoche();
+    wocheZaehlen();
+  }
+
+  function statusText(p, h) {
+    if (!p.faellig) return '';
+    const d = tageBis(h, p.faellig);
+    if (d < 0) return { t: -d + ' Tg. überfällig', k: 'rot' };
+    if (d === 0) return { t: 'heute fällig', k: 'gelb' };
+    if (p.ausgesetzt) return { t: 'ausgesetzt', k: 'grau' };
+    return { t: d === 1 ? 'morgen' : 'in ' + d + ' Tg.', k: d <= 3 ? 'gelb' : 'gruen' };
+  }
+
+  function wocheZeile(p, h) {
+    const bs = p.bs;
+    const zeile = document.createElement('div');
+    zeile.className = 'woche-zeile';
+
+    const kopf = document.createElement('div');
+    kopf.className = 'woche-zeile-kopf';
+    const name = document.createElement('button');
+    name.type = 'button';
+    name.className = 'woche-name';
+    name.innerHTML = '<span class="woche-name-text"></span><span class="woche-unter"></span>';
+    name.querySelector('.woche-name-text').textContent = bs.name;
+    const teile = [];
+    if (bs.ort) teile.push(bs.ort);
+    teile.push(p.letzte ? 'zuletzt ' + kurzDatum(p.letzte) : 'noch keine Begehung bekannt');
+    if (p.faellig) teile.push('fällig ' + kurzDatum(p.faellig));
+    if (p.tage && p.tage !== 14) teile.push('alle ' + p.tage + ' Tg.');
+    name.querySelector('.woche-unter').textContent = teile.join(' · ');
+    name.title = 'Protokoll öffnen';
+    name.addEventListener('click', function () { wocheOeffneBaustelle(bs); });
+    kopf.appendChild(name);
+
+    const st = statusText(p, h);
+    if (st) {
+      const chip = document.createElement('span');
+      chip.className = 'woche-status woche-' + st.k;
+      chip.textContent = st.t;
+      kopf.appendChild(chip);
+    }
+    zeile.appendChild(kopf);
+
+    const knoepfe = document.createElement('div');
+    knoepfe.className = 'woche-knoepfe';
+    const navi = document.createElement('button');
+    navi.type = 'button';
+    navi.className = 'chip chip-kategorie';
+    navi.innerHTML = '&#129517; Navi';
+    navi.addEventListener('click', function () { oeffneNavi(bs); });
+    knoepfe.appendChild(navi);
+
+    if (p.faellig) {
+      const aus = document.createElement('button');
+      aus.type = 'button';
+      aus.className = 'chip chip-kategorie';
+      if (p.ausgesetzt) {
+        aus.textContent = 'Aussetzen aufheben';
+        aus.addEventListener('click', function () { speichereRhythmus(bs.id, { aus: null }); });
+      } else {
+        aus.textContent = 'Diese Woche auslassen';
+        aus.addEventListener('click', function () { speichereRhythmus(bs.id, { aus: isoDatum(plusTage(montag(h), 7)) }); });
+      }
+      knoepfe.appendChild(aus);
+    }
+
+    const erledigt = document.createElement('button');
+    erledigt.type = 'button';
+    erledigt.className = 'chip chip-kategorie';
+    erledigt.textContent = '✓ Heute dort';
+    erledigt.title = 'Begehung von heute eintragen (ohne Protokoll)';
+    erledigt.addEventListener('click', function () { speichereRhythmus(bs.id, { letzte: isoDatum(h), aus: null }); });
+    knoepfe.appendChild(erledigt);
+
+    const einst = document.createElement('button');
+    einst.type = 'button';
+    einst.className = 'chip chip-kategorie';
+    einst.innerHTML = '&#9881;';
+    einst.title = 'Rhythmus und letzte Begehung';
+    einst.setAttribute('aria-label', 'Einstellungen für ' + bs.name);
+    einst.addEventListener('click', function () {
+      wocheOffeneEinstellung = wocheOffeneEinstellung === bs.id ? null : bs.id;
+      renderWoche();
+    });
+    knoepfe.appendChild(einst);
+    zeile.appendChild(knoepfe);
+
+    if (wocheOffeneEinstellung === bs.id) {
+      const r = rhythmus[bs.id] || {};
+      const box = document.createElement('div');
+      box.className = 'woche-einstellung';
+      box.innerHTML = '<label>Letzte Begehung <input type="date" class="verteiler-input"></label>' +
+        '<label>Rhythmus <select class="verteiler-input">' +
+        '<option value="7">jede Woche</option><option value="14">alle 14 Tage</option>' +
+        '<option value="21">alle 3 Wochen</option><option value="28">alle 4 Wochen</option>' +
+        '<option value="0">kein fester Rhythmus</option></select></label>';
+      const datum = box.querySelector('input');
+      const wahl = box.querySelector('select');
+      datum.value = p.letzte ? isoDatum(p.letzte) : '';
+      datum.max = isoDatum(h);
+      wahl.value = String(r.tage === 0 ? 0 : (r.tage || 14));
+      datum.addEventListener('change', function () { speichereRhythmus(bs.id, { letzte: datum.value || null }); });
+      wahl.addEventListener('change', function () {
+        const t = parseInt(wahl.value, 10);
+        speichereRhythmus(bs.id, { tage: t === 14 ? null : t });
+      });
+      zeile.appendChild(box);
+    }
+    return zeile;
+  }
+
+  function wocheAbschnitt(titel, liste, h, offen) {
+    if (!liste.length) return;
+    const det = document.createElement('details');
+    det.className = 'woche-abschnitt';
+    det.open = offen;
+    const sum = document.createElement('summary');
+    sum.innerHTML = '<span></span><span class="gruppe-anzahl"></span>';
+    sum.firstChild.textContent = titel;
+    sum.lastChild.textContent = liste.length;
+    det.appendChild(sum);
+    liste.forEach(function (p) { det.appendChild(wocheZeile(p, h)); });
+    wocheListe.appendChild(det);
+  }
+
+  function renderWoche() {
+    if (wochePanel.hidden) return;
+    const w = wochenPlaene(), h = w.h, g = w.g;
+    wocheTitel.textContent = '📅 Wochenplan ' + zwei(w.mo.getDate()) + '.' + zwei(w.mo.getMonth() + 1) + '.–' +
+      zwei(w.so.getDate()) + '.' + zwei(w.so.getMonth() + 1) + '.';
+
+    // Wochenleiste Mo–So: Anzahl fälliger Baustellen je Tag, Überfällige zählen heute.
+    const proTag = [0, 0, 0, 0, 0, 0, 0];
+    const heuteIdx = tageBis(w.mo, h);
+    proTag[heuteIdx] += g.ueber.length;
+    g.woche.forEach(function (p) { if (!p.ausgesetzt) proTag[tageBis(w.mo, p.faellig)]++; });
+    const max = Math.max(1, Math.max.apply(null, proTag));
+    wocheTage.innerHTML = '';
+    proTag.forEach(function (n, i) {
+      const tag = plusTage(w.mo, i);
+      const el = document.createElement('div');
+      el.className = 'woche-tag' + (i === heuteIdx ? ' woche-tag-heute' : '') + (i < heuteIdx ? ' woche-tag-vorbei' : '');
+      el.innerHTML = '<span class="woche-tag-zahl"></span><span class="woche-tag-balken"><i></i></span>' +
+        '<span class="woche-tag-name"></span>';
+      el.querySelector('.woche-tag-zahl').textContent = n || '';
+      el.querySelector('i').style.height = Math.round(100 * n / max) + '%';
+      if (i === heuteIdx && g.ueber.length) el.querySelector('i').classList.add('rot');
+      el.querySelector('.woche-tag-name').textContent = WOCHENTAGE[i] + ' ' + tag.getDate() + '.';
+      wocheTage.appendChild(el);
+    });
+
+    wocheListe.innerHTML = '';
+    const dieseWoche = g.woche.filter(function (p) { return !p.ausgesetzt; });
+    const ausgesetzt = g.woche.filter(function (p) { return p.ausgesetzt; });
+    if (!g.ueber.length && !dieseWoche.length) {
+      const leer = document.createElement('p');
+      leer.className = 'woche-leer';
+      leer.textContent = 'Diese Woche ist keine Baustelle mehr fällig.';
+      wocheListe.appendChild(leer);
+    }
+    wocheAbschnitt('Überfällig – sofort hin', g.ueber, h, true);
+    wocheAbschnitt('Diese Woche fällig', dieseWoche, h, true);
+    wocheAbschnitt('Nächste Woche', ausgesetzt.concat(g.naechste), h, true);
+    wocheAbschnitt('Später', g.spaeter, h, false);
+    wocheAbschnitt('Letzte Begehung unbekannt – Datum eintragen', g.ohne, h, false);
+    wocheAbschnitt('Über 60 Tage nicht dort – ruhend?', g.alt, h, false);
+    wocheAbschnitt('Ohne festen Rhythmus', g.aus, h, false);
+  }
+
+  function wocheOeffneBaustelle(bs) {
+    wochePanel.hidden = true;
+    oeffneBaustelle(bs);
+    // Zurück aus dem Protokoll führt wieder in den Wochenplan.
+    const oben = ebenen[ebenen.length - 1];
+    if (oben && oben.name === 'protokoll') {
+      oben.schliessen = function () {
+        zurueckZurListe();
+        if (ebeneOffen('woche')) { wochePanel.hidden = false; renderWoche(); }
+      };
+    }
+  }
+
+  function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&').replace(/\n/g, '\\n'); }
+
+  wocheIcs.addEventListener('click', function () {
+    const w = wochenPlaene(), h = w.h;
+    const liste = w.g.ueber.concat(w.g.woche.filter(function (p) { return !p.ausgesetzt; }));
+    if (!liste.length) { wocheIcs.textContent = 'Diese Woche ist nichts fällig'; return; }
+    const stempel = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const zeilen = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BauKG-App//Wochenplan//DE', 'CALSCALE:GREGORIAN'];
+    liste.forEach(function (p) {
+      const tag = p.faellig < h ? h : p.faellig;
+      const iso = isoDatum(tag).replace(/-/g, '');
+      zeilen.push('BEGIN:VEVENT', 'UID:baukg-' + p.bs.id + '-' + iso + '@baukg-app', 'DTSTAMP:' + stempel,
+        'DTSTART;VALUE=DATE:' + iso, 'DTEND;VALUE=DATE:' + isoDatum(plusTage(tag, 1)).replace(/-/g, ''),
+        'SUMMARY:' + icsText('Begehung ' + p.bs.name + ' (BauKG)'),
+        'LOCATION:' + icsText(adressen[p.bs.id] || p.bs.ort || ''),
+        'DESCRIPTION:' + icsText('Letzte Begehung: ' + (p.letzte ? kurzDatum(p.letzte) : '–') + '\nRhythmus: alle ' + p.tage + ' Tage'),
+        'TRANSP:TRANSPARENT', 'END:VEVENT');
+    });
+    zeilen.push('END:VCALENDAR');
+    const blob = new Blob([zeilen.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'baustellen-' + isoDatum(w.mo) + '.ics';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+
+  wocheButton.addEventListener('click', function () {
+    ebeneUmschalten('woche', function () {
+      wochePanel.hidden = false;
+      renderWoche();
+    }, function () { wochePanel.hidden = true; wocheOffeneEinstellung = null; wocheZaehlen(); });
+  });
+  wocheClose.addEventListener('click', function () { ebeneVerlassen('woche'); });
+
   // ---------- Start ----------
 
   zeigeDetailStufe();
   zeigeTyp();
   renderGruppen();
+  wocheZaehlen();
   ermittleStandort(true);
   starteUeberwachung();
 })();
