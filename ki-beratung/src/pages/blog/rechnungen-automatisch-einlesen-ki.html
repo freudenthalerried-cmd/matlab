@@ -1,0 +1,67 @@
+<!--{
+"type":"post","topic":"rechnung","tag":"Buchhaltung","read":7,
+"date":"2026-12-05",
+"title":"Rechnungen automatisch einlesen mit KI – Eingangsrechnungen erfassen ohne Abtippen",
+"h1":"Rechnungen automatisch einlesen mit KI: Schluss mit dem Abtippen",
+"description":"Eingangsrechnungen automatisch erfassen: KI liest PDF, Scan und Foto aus – Lieferant, Betrag, USt., IBAN, Positionen. Übergabe an BMD, RZL, DATEV, Excel. So funktioniert es in österreichischen KMU.",
+"lead":"Eine Eingangsrechnung von Hand zu erfassen dauert drei bis fünf Minuten – bei 300 Rechnungen im Monat sind das bis zu 25 Arbeitsstunden. Moderne KI liest Rechnungen in Sekunden aus, auch wenn jeder Lieferant ein anderes Layout verwendet.",
+"keywords":["Rechnungen automatisch einlesen","Eingangsrechnungen automatisch erfassen","Rechnung auslesen KI","Belegerfassung automatisieren","OCR Rechnung"],
+"faq":[
+["Wie genau liest KI Rechnungen aus?","Bei gut lesbaren PDF-Rechnungen werden die Kerndaten (Lieferant, Rechnungsnummer, Datum, Netto, USt., Brutto, IBAN) in der Praxis sehr zuverlässig erkannt. Unsichere Werte werden markiert und von einem Menschen kurz geprüft."],
+["Funktioniert das auch mit eingescannten Papierrechnungen oder Handyfotos?","Ja. Moderne KI-Modelle lesen auch Scans und Fotos. Die Qualität hängt von der Bildschärfe ab; ein gerades Foto mit dem Handy reicht meist aus."],
+["Kann die KI an mein Buchhaltungsprogramm übergeben?","In den meisten Fällen ja – über Schnittstellen, Importdateien (CSV, XML) oder die Belegablage des Programms. Welche Variante für Ihre Software passt, prüfen wir im KI-Check."],
+["Ersetzt das meinen Steuerberater?","Nein. Die KI übernimmt das Erfassen und Vorkontieren. Buchhaltung, Prüfung und steuerliche Beratung bleiben bei Ihnen bzw. Ihrem Steuerberater – der sich meist über sauber aufbereitete Belege freut."]
+]
+}-->
+<nav class="toc"><strong>Inhalt</strong><ol>
+<li><a href="#problem">Warum manuelle Belegerfassung so teuer ist</a></li>
+<li><a href="#ki">Was KI anders macht als klassisches OCR</a></li>
+<li><a href="#ablauf">Ablauf: vom Posteingang in die Buchhaltung</a></li>
+<li><a href="#programme">Anbindung an BMD, RZL, DATEV & Co.</a></li>
+<li><a href="#recht">Aufbewahrung & E-Rechnung: was Sie beachten müssen</a></li>
+</ol></nav>
+
+<h2 id="problem">Warum manuelle Belegerfassung so teuer ist</h2>
+<p>Rechnungen kommen per Mail, per Post, als Link im Lieferantenportal oder als Foto vom Monteur. Jemand muss sie sammeln, öffnen, Daten abtippen, Kostenstelle zuordnen, prüfen, ob die Rechnung schon da war, und sie ablegen. Das ist fehleranfällig und bindet qualifizierte Mitarbeiter mit Routinearbeit.</p>
+<p>Dazu kommen Folgekosten: übersehene Skontofristen, doppelt bezahlte Rechnungen und Rückfragen des Steuerberaters.</p>
+
+<h2 id="ki">Was KI anders macht als klassisches OCR</h2>
+<p>Texterkennung (OCR) gibt es seit Jahrzehnten. Sie wandelt ein Bild in Text um – weiß aber nicht, was dieser Text bedeutet. Ältere Lösungen brauchten deshalb für jeden Lieferanten eine eigene Vorlage.</p>
+<p>KI-Modelle <strong>verstehen</strong> eine Rechnung wie ein Mensch: Sie erkennen, welcher Betrag der Bruttobetrag ist, auch wenn er rechts unten oder in einer Tabelle steht, unterscheiden Rechnungs- von Lieferadresse und lesen einzelne Positionen aus. <strong>Neue Lieferanten funktionieren ab der ersten Rechnung</strong> – ohne Einrichtung.</p>
+<table class="compare">
+<tr><th>Feld</th><th>Klassisches OCR</th><th>KI-Erfassung</th></tr>
+<tr><td>Neues Rechnungslayout</td><td>Vorlage nötig</td><td>funktioniert sofort</td></tr>
+<tr><td>Positionen / Mengen</td><td>meist nicht</td><td>ja</td></tr>
+<tr><td>Kostenstelle vorschlagen</td><td>nein</td><td>ja, lernt aus Historie</td></tr>
+<tr><td>Plausibilitätsprüfung</td><td>eingeschränkt</td><td>Summen, USt., UID, Dubletten</td></tr>
+</table>
+
+<h2 id="ablauf">Ablauf: vom Posteingang in die Buchhaltung</h2>
+<ol>
+<li><strong>Sammeln:</strong> Ein eigenes Postfach (z. B. rechnung@ihrefirma.at), ein Scan-Ordner oder eine Handy-App nimmt alle Belege an.</li>
+<li><strong>Auslesen:</strong> Die KI extrahiert Lieferant, UID, Rechnungsnummer, Datum, Fälligkeit, Netto, Steuersatz, Steuerbetrag, Brutto, IBAN und Positionen.</li>
+<li><strong>Prüfen:</strong> Automatische Kontrollen: Stimmen die Summen? Ist die UID gültig? Gibt es die Rechnungsnummer schon? Passt sie zu einer Bestellung?</li>
+<li><strong>Vorkontieren:</strong> Konto und Kostenstelle werden anhand früherer Buchungen vorgeschlagen.</li>
+<li><strong>Freigeben:</strong> Ein Mitarbeiter sieht Rechnung und erkannte Daten nebeneinander und bestätigt mit einem Klick. Unsichere Felder sind farblich markiert.</li>
+<li><strong>Übergeben & ablegen:</strong> Export an die Buchhaltung, Ablage im Archiv mit sprechendem Dateinamen (z. B. <code>2026-12-03_Lieferant_RE-4711.pdf</code>).</li>
+</ol>
+<div class="box tip"><strong>Praxiswert:</strong> Aus 3–5 Minuten pro Rechnung werden etwa 20 Sekunden für die Kontrolle. Bei 300 Rechnungen pro Monat sparen Sie rund 15–20 Stunden – jeden Monat.</div>
+
+<h2 id="programme">Anbindung an BMD, RZL, DATEV & Co.</h2>
+<p>Die Lösung passt sich an Ihre bestehende Software an, nicht umgekehrt. Übliche Wege sind:</p>
+<ul>
+<li><strong>Importdatei</strong> (CSV/XML) im Format, das Ihr Buchhaltungsprogramm erwartet,</li>
+<li><strong>Schnittstelle (API)</strong>, wo der Hersteller eine anbietet,</li>
+<li><strong>Übergabe an den Steuerberater</strong> über dessen Belegportal,</li>
+<li>oder einfach eine saubere <strong>Excel-Liste</strong> plus geordnete PDF-Ablage für kleinere Betriebe.</li>
+</ul>
+<p>Viele Buchhaltungsprogramme haben inzwischen eigene Belegerkennung eingebaut. Ehrliche Empfehlung: Wenn diese für Sie gut funktioniert, nutzen Sie sie. Eine eigene KI-Lösung lohnt sich vor allem, wenn Belege aus vielen Kanälen kommen, Positionen ausgelesen werden müssen oder ein Abgleich mit Bestellungen und Lieferscheinen gewünscht ist.</p>
+
+<h2 id="recht">Aufbewahrung & E-Rechnung: was Sie beachten müssen</h2>
+<ul>
+<li><strong>Aufbewahrungspflicht:</strong> In Österreich sind Buchhaltungsbelege grundsätzlich 7 Jahre aufzubewahren (§ 132 BAO), in bestimmten Fällen länger. Elektronische Archivierung ist zulässig, wenn die Belege vollständig, unveränderbar und jederzeit lesbar bleiben.</li>
+<li><strong>Original bleibt Original:</strong> Die KI erzeugt Daten <em>aus</em> der Rechnung, sie verändert die Rechnung nicht. Das Original-PDF wird unverändert archiviert.</li>
+<li><strong>E-Rechnung:</strong> Strukturierte E-Rechnungen (z. B. ebInterface, XRechnung, ZUGFeRD) enthalten die Daten bereits maschinenlesbar – die Lösung liest diese direkt, ganz ohne KI-Erkennung. Gerade wer Kunden oder Lieferanten in Deutschland hat, bekommt solche Formate immer häufiger.</li>
+<li><strong>Datenschutz:</strong> Rechnungen enthalten personenbezogene Daten. Verarbeitung daher nur mit Anbietern mit Auftragsverarbeitungsvertrag und EU-Datenverarbeitung.</li>
+</ul>
+<p>Im kostenlosen KI-Check schauen wir uns an, wie viele Belege Sie haben, woher sie kommen und welche Lösung für Ihr Programm am meisten bringt – inklusive ehrlicher Aussage, ob sich eine eigene Lösung überhaupt rechnet.</p>
