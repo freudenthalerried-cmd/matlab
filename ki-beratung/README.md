@@ -3,7 +3,7 @@
 Statische Website, läuft auf jedem Webspace (Netlify, Cloudflare Pages, World4You, …).
 
 ## Vor dem Livegang
-1. `assets/config.js` → `formEndpoint` eintragen (z. B. kostenloses Formular bei formspree.io mit Ihrer E-Mail). Optional `calendlyUrl`.
+1. Formular geht an Office365@aon.at (FormSubmit). Nach der ersten Testanfrage die Aktivierungs-Mail bestätigen. Optional `calendlyUrl` in `assets/config.js`.
 2. `src/site.json` → echte Domain, Firmenname.
 3. `src/pages/impressum.html` + `datenschutz.html` → `[TODO]` ausfüllen.
 4. Bauen: `python3 src/build.py` (erzeugt HTML, sitemap.xml, robots.txt).

@@ -1,10 +1,11 @@
 // ==== HIER EINTRAGEN ==========================================================
-// formEndpoint: Formular-Empfänger. Kostenlos z. B. bei https://formspree.io
-//   (Konto mit Ihrer E-Mail anlegen → neues Formular → URL hier einfügen).
-//   Jede Anfrage landet dann sofort als E-Mail bei Ihnen.
-// calendlyUrl: optional, Link zu Ihrem Terminbuchungs-Tool (Calendly, Cal.com,
-//   Google Kalender-Terminplan). Leer lassen = Button wird ausgeblendet.
+// formEndpoint: Formular-Empfänger (FormSubmit, kein Konto nötig).
+//   Nach der ERSTEN Testanfrage kommt eine Aktivierungs-Mail an die Adresse –
+//   dort auf "Activate" klicken, danach kommt jede Anfrage als E-Mail an.
+//   Tipp: In der Aktivierungs-Mail gibt es einen Zufalls-Code; den statt der
+//   E-Mail-Adresse unten einsetzen, dann ist die Adresse im Quelltext versteckt.
+// calendlyUrl: optional, Link zu Ihrem Terminbuchungs-Tool. Leer = ausgeblendet.
 window.SITE_CONFIG = {
-  formEndpoint: "https://formspree.io/f/DEINE-FORM-ID",
+  formEndpoint: "https://formsubmit.co/ajax/Office365@aon.at",
   calendlyUrl: ""
 };

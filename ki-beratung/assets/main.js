@@ -32,7 +32,7 @@
     if (form.querySelector('.hp input').value) return; // Spam-Bot
     msg.className = 'form-msg'; msg.textContent = '';
 
-    if (!cfg.formEndpoint || cfg.formEndpoint.indexOf('DEINE-FORM-ID') > -1) {
+    if (!cfg.formEndpoint || /DEINE-FORM-ID/.test(cfg.formEndpoint)) {
       msg.className = 'form-msg err';
       msg.textContent = 'Formular noch nicht verbunden (assets/config.js → formEndpoint eintragen).';
       return;
@@ -41,12 +41,18 @@
     var themen = data.getAll('themen').join(', ');
     data.delete('themen'); data.append('themen', themen);
     data.append('_subject', 'Neue KI-Check-Anfrage: ' + (data.get('firma') || data.get('name')));
+    data.append('_template', 'table'); data.append('_captcha', 'false'); data.append('_replyto', data.get('email'));
+    data.delete('website');
 
     var submit = form.querySelector('button[type="submit"]');
     submit.disabled = true; submit.textContent = 'Wird gesendet …';
     fetch(cfg.formEndpoint, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
+        return r.json().catch(function () { return {}; });
+      })
+      .then(function (j) {
+        if (j && (j.success === false || j.success === 'false')) throw new Error(j.message || 'abgelehnt');
         form.reset();
         msg.className = 'form-msg ok';
         msg.textContent = 'Danke! Ihre Anfrage ist angekommen. Sie hören innerhalb von 24 Stunden (werktags) von mir.';
